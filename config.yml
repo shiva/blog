@@ -30,6 +30,9 @@ menu:
     - name: projects
       url: /projects/
       weight: 20
+    - name: talks
+      url: /talks/
+      weight: 25
     - name: photos
       url: /photos/
       weight: 30

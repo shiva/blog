@@ -49,6 +49,19 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-hugomod-
       
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Builds every Marp and Slidev deck into static/slides/, which the Hugo
+      # build below then copies into public/. Must run before `hugo`.
+      - name: Build slide decks
+        working-directory: presentations
+        run: |
+          npm ci
+          npm run build
+
       - name: Build
         run: hugo --minify
 

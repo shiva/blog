@@ -1,0 +1,31 @@
+{{ define "main" }}
+<header class="sub-hero">
+  {{ partial "breadcrumb.html" . }}
+  <h1>{{ .Title }}<span class="dot">.</span></h1>
+  {{- with .Params.lede }}<p class="soon">{{ . | safeHTML }}</p>{{ end }}
+</header>
+
+{{- with .Content }}<section class="content intro">{{ . }}</section>{{ end }}
+
+{{- $pages := .RegularPages.ByDate.Reverse }}
+{{- if $pages }}
+<section>
+  <div class="lbl">{{ .Params.cardsLabel | default "// talks" }}</div>
+  <div class="post-rows">
+    {{- range $pages }}
+    <a class="note talk" href="{{ .RelPermalink }}">
+      <b>{{ .Title }}
+        {{- if or .Params.deck .Params.deckUrl }}<span class="s">slides</span>{{ end }}
+        {{- if .Params.video }}<span class="s">video</span>{{ end }}
+      </b>
+      <span>
+        {{- with .Params.event }}{{ . }} · {{ end }}
+        {{- if not .Date.IsZero }}{{ .Date.Format "Jan 2, 2006" }}{{ end }}
+        {{- with .Params.description }} — {{ . }}{{ end }}
+      </span>
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+{{ end }}

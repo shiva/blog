@@ -1,0 +1,53 @@
+{{- /*
+  Responsive 16:9 video embed. Accepts, as a plain string:
+    - a YouTube URL (watch?v=, youtu.be/, /embed/) or a bare 11-char video ID
+    - a Vimeo URL or a bare numeric Vimeo ID
+    - a direct .mp4 / .webm URL, which renders a native <video> element
+  YouTube goes through youtube-nocookie.com so the page stays cookie-free
+  until the viewer actually hits play.
+*/ -}}
+{{- $v := trim . " " -}}
+{{- $kind := "" -}}
+{{- $id := "" -}}
+
+{{- if or (strings.HasSuffix $v ".mp4") (strings.HasSuffix $v ".webm") -}}
+  {{- $kind = "file" -}}
+{{- else if strings.Contains $v "youtube.com/watch" -}}
+  {{- $kind = "youtube" -}}
+  {{- $id = index (split (index (split $v "v=") 1) "&") 0 -}}
+{{- else if strings.Contains $v "youtu.be/" -}}
+  {{- $kind = "youtube" -}}
+  {{- $id = index (split (index (split $v "youtu.be/") 1) "?") 0 -}}
+{{- else if strings.Contains $v "/embed/" -}}
+  {{- $kind = "youtube" -}}
+  {{- $id = index (split (index (split $v "/embed/") 1) "?") 0 -}}
+{{- else if strings.Contains $v "vimeo.com/" -}}
+  {{- $kind = "vimeo" -}}
+  {{- $id = index (split (index (split $v "vimeo.com/") 1) "?") 0 -}}
+  {{- /* unlisted Vimeo links look like vimeo.com/<id>/<hash> — keep the id */ -}}
+  {{- $id = index (split $id "/") 0 -}}
+{{- else if findRE "^[0-9]+$" $v -}}
+  {{- $kind = "vimeo" -}}
+  {{- $id = $v -}}
+{{- else -}}
+  {{- $kind = "youtube" -}}
+  {{- $id = $v -}}
+{{- end -}}
+
+<div class="embed">
+{{- if eq $kind "file" }}
+  <video controls preload="metadata" playsinline>
+    <source src="{{ $v }}">
+    Your browser does not support embedded video. <a href="{{ $v }}">Download the recording</a>.
+  </video>
+{{- else if eq $kind "vimeo" }}
+  <iframe src="https://player.vimeo.com/video/{{ $id }}"
+          title="Vimeo recording" loading="lazy"
+          allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+{{- else }}
+  <iframe src="https://www.youtube-nocookie.com/embed/{{ $id }}"
+          title="YouTube recording" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+{{- end }}
+</div>

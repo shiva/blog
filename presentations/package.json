@@ -1,0 +1,17 @@
+{
+  "name": "shiv-me-presentations",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Slide decks for shiv.me — Marp and Slidev, built into ../static/slides/",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:marp": "node build.mjs --only marp",
+    "build:slidev": "node build.mjs --only slidev",
+    "dev:marp": "marp --server marp/decks/",
+    "clean": "rm -rf ../static/slides"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "^4.1.2"
+  }
+}

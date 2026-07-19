@@ -1,0 +1,61 @@
+{{ define "main" }}
+{{- /* Deck URL: `deck` names a locally-built deck in static/slides/; `deckUrl` points anywhere else. */ -}}
+{{- $deck := "" -}}
+{{- with .Params.deck }}{{ $deck = printf "/slides/%s/" . | relURL }}{{ end -}}
+{{- with .Params.deckUrl }}{{ $deck = . }}{{ end -}}
+
+<header class="sub-hero">
+  {{ partial "breadcrumb.html" . }}
+  {{- with .Params.event }}<div class="tag">{{ . }}{{ with $.Params.location }} · {{ . }}{{ end }}</div>{{ end }}
+  <h1>{{ .Title }}<span class="dot">.</span></h1>
+  {{- with .Params.lede }}<p class="soon">{{ . | safeHTML }}</p>{{ end }}
+  <div class="meta">
+    {{- if not .Date.IsZero }}<span>{{ .Date.Format "January 2, 2006" }}</span>{{ end }}
+    {{- with .Params.duration }} · {{ . }}{{ end }}
+    {{- if .Params.video }} · recording available{{ end }}
+  </div>
+  <div class="actions">
+    {{- with $deck }}<a class="cvbtn" href="{{ . }}">Open slides ▸</a>{{ end }}
+    {{- with $.Params.videoUrl | default $.Params.video }}<a class="gbtn" href="{{ . }}">Watch recording ▸</a>{{ end }}
+    {{- with $.Params.pdf }}<a class="gbtn" href="{{ . }}">PDF ▸</a>{{ end }}
+  </div>
+</header>
+
+{{- with $deck }}
+<section>
+  <div class="lbl">// slides</div>
+  <div class="deck">
+    <iframe src="{{ . }}" title="{{ $.Title }} — slides" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <a class="back" href="{{ . }}">open full screen ▸</a>
+</section>
+{{- end }}
+
+{{- with .Params.video }}
+<section>
+  <div class="lbl">// recording</div>
+  {{ partial "video-embed.html" . }}
+</section>
+{{- end }}
+
+{{- with .Content }}
+<section class="content">{{ . }}</section>
+{{- end }}
+
+{{- with .Params.resources }}
+<section>
+  <div class="lbl">// resources</div>
+  <div class="out">
+    {{- range . }}<a href="{{ .url }}"><span>{{ .text }}</span><span>▸</span></a>{{ end }}
+  </div>
+</section>
+{{- end }}
+
+{{- with .Params.tags }}
+<div class="tagrow">
+  {{- range . }}<a class="pill" href="{{ printf "/tags/%s/" (. | urlize) | relURL }}">#{{ . }}</a>{{ end }}
+</div>
+{{- end }}
+
+<a class="back" href="{{ "/talks/" | relURL }}">◂ all talks</a>
+{{ end }}
