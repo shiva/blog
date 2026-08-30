@@ -1,0 +1,293 @@
+/* Spec First — all deck styling lives here so slides.md stays plain markdown. */
+
+:root {
+  --navy: #0B1F3A;
+  --navy-2: #13294B;
+  --navy-3: #24406B;
+  --amber: #E8A33D;
+  --amber-deep: #C98A2E;
+  --ink: #1B2A3A;
+  --muted: #5B6B7C;
+  --rule: #D8DEE4;
+  --tint: #F4F6F8;
+  --amber-tint: #FBF1DF;
+}
+
+.slidev-layout {
+  padding: 2.4rem 3rem;
+  font-family: Calibri, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: inherit;
+}
+
+.slidev-layout h1 {
+  font-size: 1.9rem;
+  line-height: 1.22;
+  font-weight: 700;
+  margin: 0 0 .4rem;
+  max-width: 22em;
+}
+
+/* Dark slides: `class: dark` in a slide's frontmatter. */
+.slidev-layout.dark { background: var(--navy); color: #fff; }
+.slidev-layout.dark p { color: rgba(255,255,255,.82); }
+
+/* ---------- kicker ---------- */
+.kicker {
+  font-family: Georgia, serif;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  color: var(--amber-deep);
+  margin-bottom: .7rem;
+}
+.dark .kicker { color: var(--amber); }
+
+/* ---------- body / aside ---------- */
+.claim .body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 2rem;
+  align-content: start;
+  flex: 1;
+  min-height: 0;
+}
+.claim .body.with-aside { grid-template-columns: 2fr 1fr; }
+.claim .body > h1 { grid-column: 1 / -1; }
+.claim .body.with-aside > aside { grid-column: 2; grid-row: 2; }
+.claim .body.with-aside > :not(h1):not(aside) { grid-column: 1; }
+
+.claim p { font-size: .92rem; line-height: 1.6; color: var(--muted); margin: .5rem 0 0; }
+.dark.claim p { color: rgba(255,255,255,.82); }
+
+/* ---------- markdown list -> card grid ---------- */
+.claim .body > ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), 1fr);
+  gap: .8rem;
+  align-items: start;
+}
+.claim .body > ul > li {
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: .8rem .9rem;
+  font-size: .78rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.claim .body > ul > li > strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: .92rem;
+  color: var(--ink);
+  margin-bottom: .25rem;
+}
+.dark .claim .body > ul > li,
+.dark.claim .body > ul > li {
+  background: var(--navy-2);
+  border-color: var(--navy-3);
+  color: rgba(255,255,255,.75);
+}
+.dark.claim .body > ul > li > strong { color: var(--amber); }
+
+/* Items flagged with {.on} read as proven. */
+.claim .body > ul > li.on {
+  background: var(--amber-tint);
+  border: 2px solid var(--amber-deep);
+  color: var(--muted);
+}
+
+/* ---------- aside ---------- */
+.claim aside {
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 1rem;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.claim aside h2 {
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--amber-deep);
+  margin: 0 0 .3rem;
+}
+.claim aside ul { list-style: none; padding: 0; margin: 0; }
+.claim aside li { margin: .45rem 0; padding-left: 1rem; position: relative; }
+.claim aside li::before {
+  content: '▪';
+  position: absolute;
+  left: 0;
+  color: var(--amber-deep);
+}
+.dark.claim aside {
+  background: var(--navy-2);
+  border-color: var(--navy-3);
+  color: rgba(255,255,255,.8);
+}
+.dark.claim aside h2 { color: var(--amber); }
+
+/* ---------- blockquote callout ---------- */
+.claim blockquote {
+  border: 0;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+.dark.claim blockquote {
+  background: var(--navy-2);
+  border: 1px solid var(--navy-3);
+  font-style: normal;
+  font-size: .85rem;
+  color: rgba(255,255,255,.9);
+}
+
+/* ---------- pull line ---------- */
+.pull {
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--amber);
+  margin-top: 1rem;
+}
+
+/* ---------- numbered rows (five habits) ---------- */
+.claim .body > ol {
+  list-style: none;
+  counter-reset: row;
+  padding: 0;
+  margin: .8rem 0 0;
+}
+.claim .body > ol > li {
+  counter-increment: row;
+  display: grid;
+  grid-template-columns: 2rem 20rem 1fr;
+  gap: 1.2rem;
+  align-items: center;
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: .8rem;
+  color: var(--muted);
+}
+.claim .body > ol > li::before {
+  content: counter(row);
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--amber-deep);
+}
+.claim .body > ol > li > strong {
+  font-family: Georgia, serif;
+  font-size: .92rem;
+  color: var(--ink);
+}
+
+/* ---------- table ---------- */
+.slidev-layout table { font-size: .74rem; margin-top: .8rem; border-collapse: collapse; width: 100%; }
+.slidev-layout th {
+  font-family: Georgia, serif;
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--amber-deep);
+  text-align: left;
+  padding: .45rem .6rem;
+  border-bottom: 1px solid var(--rule);
+}
+.slidev-layout td { padding: .4rem .6rem; border-bottom: 1px solid var(--rule); color: var(--muted); }
+.slidev-layout td:first-child { color: var(--ink); }
+
+/* ---------- proof bar ---------- */
+.proof {
+  margin-top: auto;
+  padding-top: .8rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+.dark .proof { border-top-color: var(--navy-3); }
+.proof-label,
+.data-label {
+  font-family: Georgia, serif;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  color: var(--amber-deep);
+}
+.dark .proof-label,
+.dark .data-label { color: var(--amber); }
+.proof-text {
+  font-size: .76rem;
+  font-style: italic;
+  color: var(--muted);
+  margin-top: .25rem;
+}
+.dark .proof-text { color: #C7D0DA; }
+.data-box {
+  border: 1px dashed var(--amber-deep);
+  border-radius: 6px;
+  padding: .5rem .8rem;
+  background: var(--tint);
+  min-width: 19rem;
+  flex-shrink: 0;
+}
+.dark .data-box { background: #0F274A; }
+.data-text { font-size: .72rem; font-style: italic; color: var(--muted); margin-top: .2rem; }
+.dark .data-text { color: #AEB9C4; }
+
+/* ---------- cover ---------- */
+.cover { display: flex; flex-direction: column; justify-content: center; }
+.cover h1 { font-size: 3rem; line-height: 1.1; margin-bottom: 1rem; max-width: 16em; }
+.cover .subtitle { font-size: 1.05rem; opacity: .8; }
+.cover .byline { margin-top: 3.5rem; font-size: .8rem; opacity: .6; }
+
+/* ---------- demo ---------- */
+.demo { display: flex; flex-direction: column; justify-content: center; }
+.demo .inner { border-left: 4px solid var(--amber); padding-left: 2rem; }
+.demo h1 { font-size: 1.6rem; margin-bottom: 1.4rem; }
+.demo ol { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+/* Label drawn here so the markdown stays as just a headline plus a list. */
+.demo ol::before {
+  content: 'WHAT TO SHOW';
+  display: block;
+  font-size: .68rem;
+  letter-spacing: .18em;
+  opacity: .5;
+  margin-bottom: .7rem;
+}
+.demo ol > li {
+  counter-increment: step;
+  font-size: .95rem;
+  margin: .7rem 0;
+  padding-left: 1.8rem;
+  position: relative;
+}
+.demo ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+/* ---------- quote ---------- */
+.quote { display: flex; flex-direction: column; justify-content: center; }
+.quote h1 { font-size: 2.1rem; line-height: 1.3; max-width: 20em; }
+.quote .attribution { margin-top: 1.2rem; color: var(--amber); font-size: 1rem; }
+.quote .footnote { margin-top: 1.6rem; font-size: .8rem; opacity: .7; }
