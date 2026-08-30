@@ -43,3 +43,12 @@ build outputs are committed rather than generated there.
 
 `/cv/` is excluded from `robots.txt` and the page carries `noindex`. See the
 note in `layouts/robots.txt` about the limits of that.
+
+## Note on `noindex`
+
+`layouts/robots.txt` disallows `/cv/` and the page carries `noindex, nofollow`.
+Both are advisory: they stop compliant crawlers, not determined ones, and the
+PDF and DOCX cannot carry a meta tag at all — only the `robots.txt` rule covers
+them. GitHub Pages serves everything publicly with no way to set an
+`X-Robots-Tag` header or require auth, so anyone with the URL can still fetch
+these files. Treat `/cv/` as public-but-unlisted, not private.

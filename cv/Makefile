@@ -25,10 +25,10 @@ res/%.html: res/%.html.in
 res/style.html: res/resume.css
 	{ echo '<style>'; cat $<; echo '</style>'; } > $@
 
-$(OUT)/index.html: $(NAME).md $(GENERATED) | $(OUT)
+$(OUT)/index.html: $(NAME).md res/noindex.html $(GENERATED) | $(OUT)
 	pandoc -s -t html5 -o $@ $< \
 	    -c "$(FONTS)" \
-	    -H res/style.html \
+	    -H res/noindex.html -H res/style.html \
 	    -B res/header.html -A res/footer.html \
 	    --variable pagetitle="$(TITLE)"
 
