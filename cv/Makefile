@@ -1,28 +1,50 @@
+# Resume build. Source lives here (cv/ is not published by Hugo); the
+# generated page and downloads go to static/cv/, served at $(BASE)/.
+
 NAME    = resume-shiva
+OUT     = ../static/cv
+BASE   ?= /cv
 FONTS   = https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap
 CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+TITLE   = Shivanand Velmurugan - Resume
 
-all: $(NAME).html symlnk
+GENERATED = res/header.html res/footer.html res/style.html
 
-symlnk:
-	rm -f index.html
-	ln -s $(NAME).html index.html
+all: html pdf docx
 
-%.html: %.md res/resume.css res/header.html res/footer.html
+html: $(OUT)/index.html
+pdf:  $(OUT)/$(NAME).pdf
+docx: $(OUT)/$(NAME).docx
+
+# Download links point at wherever the resume is published. Override for a
+# local file:// preview:  make BASE=.
+res/%.html: res/%.html.in
+	sed -e 's|@@BASE@@|$(BASE)|g' -e 's|@@NAME@@|$(NAME)|g' $< > $@
+
+# CSS is inlined so the published page is a single self-contained file.
+res/style.html: res/resume.css
+	{ echo '<style>'; cat $<; echo '</style>'; } > $@
+
+$(OUT)/index.html: $(NAME).md $(GENERATED) | $(OUT)
 	pandoc -s -t html5 -o $@ $< \
-	    -c "$(FONTS)" -c res/resume.css \
+	    -c "$(FONTS)" \
+	    -H res/style.html \
 	    -B res/header.html -A res/footer.html \
-	    --variable pagetitle="Shivanand Velmurugan - Resume"
+	    --variable pagetitle="$(TITLE)"
 
 # The two-column layout lives in CSS, so the PDF is printed from the HTML
 # rather than generated through LaTeX.
-%.pdf: %.html
+$(OUT)/$(NAME).pdf: $(OUT)/index.html
 	"$(CHROME)" --headless --disable-gpu --no-pdf-header-footer \
-	    --print-to-pdf=$@ "file://$(CURDIR)/$<"
+	    --print-to-pdf=$@ "file://$(abspath $<)"
 
-%.docx: %.md
+# Pandoc's docx writer ignores the layout divs, so this is single-column.
+$(OUT)/$(NAME).docx: $(NAME).md | $(OUT)
 	pandoc -t docx -o $@ $<
 
-.PHONY: all symlnk clean
+$(OUT):
+	mkdir -p $@
+
+.PHONY: all html pdf docx clean
 clean:
-	rm -f *~ *.log
+	rm -f $(GENERATED) *~ *.log

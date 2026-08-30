@@ -1,77 +1,45 @@
-# Manage Your Resume With Markdown
+# Résumé
 
-Based on [Mike White's resume](https://github.com/mwhite/resume).
+Source for the résumé published at <https://shiv.me/cv/>.
 
-## Overview
+Written in Markdown, built with Pandoc. Originally its own repository
+(`github.com/shiva/resume`, history from 2011); imported here as a subtree in
+August 2026 so the résumé ships with the rest of the site.
 
-A collection of files and scripts to manage your resume in the
-[Markdown](http://daringfireball.net/projects/markdown/) lightweight
-text markup language.  Write your resume as a specially formatted text
-file and produce PDF and HTML versions easily.
+## Layout
 
-This started with a TeX header file and build script.  I've modified
-it to use a Makefile and a XeTeX template.
+    cv/                     source — NOT published (Hugo only publishes content/ and static/)
+      resume-shiva.md       the résumé
+      res/resume.css        two-column layout + print rules
+      res/*.html.in         header/footer templates; @@BASE@@ is filled in by make
+    static/cv/              build output — published at /cv/
+      index.html            the résumé page (CSS inlined, self-contained)
+      resume-shiva.pdf
+      resume-shiva.docx
 
-I switched to XeTeX so I could specify better fonts than the defaults
-that LaTeX generates.
+## Building
 
-## Requirements
+    make            # html + pdf + docx into ../static/cv/
+    make html
+    make BASE=. html    # relative download links, for a local file:// preview
 
-I run all of this on a mac although it should work fine under Linux
-too. Required packages:
+Requires `pandoc` and Google Chrome. The two-column layout is CSS, so the PDF is
+printed from the HTML with headless Chrome rather than generated through LaTeX.
 
-* Emacs
-  * Just kidding.  You don't need emacs to use this but it is pretty
-  awesome.
-  * [Markdown-mode](http://jblevins.org/projects/markdown-mode/) -
-  the best way to edit Markdown files with Emacs.
-* [Pandoc](http://johnmacfarlane.net/pandoc/) - convert Markdown files
-  to various formats such as HTML and PDF.
-  * Install on your Mac via [Macports](http://macports.org).
-* TeX/LaTeX/XeTeX - required for Pandoc to create PDFs.
-  * Install with Macports.
-* Perl
-  * The best scripting language ever written.
-  * Required by the resume-uploader script.
-  * You also need File::Homedir, install with `sudo cpan "File::HomeDir"`
-* Awesomeness
-  * You bring this yourself, not available prepackaged.
+The DOCX is single-column: Pandoc's docx writer ignores the `:::` layout divs.
 
-## Usage
+## Markdown conventions
 
-Run `make` in the resume directory.  This builds html and pdf versions
-of my resume.  It also invokes `resume-uploader` to upload the various
-files to my website.
+The layout is driven by two Pandoc fenced divs, `::: {.main}` and
+`::: {.sidebar}`, which CSS grid places side by side. Dates are spans —
+`[2020 – 2025]{.dates}` — so they can be flush-right on the same line as the job
+title. Everything else is ordinary Markdown.
 
-resume-uploader is a fairly generic perl script that uses Net::FTP to
-upload the files.  It checks if the files on the server are older than
-the ones being uploaded and only uploads newer files.  It also only
-uploads files which already exists on the server.
+## Publishing
 
-There are just a couple of config settings in the uploader script -
-change them as appropriate for your setup.  That script should work
-with just about any ftp server.
+`make`, then commit the changes under `static/cv/`. The site's GitHub Actions
+workflow deploys on push to `main`; there is no Pandoc or Chrome in CI, so
+build outputs are committed rather than generated there.
 
-Note that resume-uploader assumes the use of a `~/.netrc` file to
-store your login info.  The format of this file is:
-
-    machine www.example.com login username password XXXXXXXX
-    default login anonymous password user@site
-
-Your `~/.netrc` must be mode 600.
-
-I call my finished files `resume-phil.xxx` to fit an existing naming
-scheme.  You probably want to adjust the makefile and scripts to call
-them something else.
-
-## TODO
-
-It would be pretty amazing if someone figured out how to generate
-word documents from Markdown.  Maybe use pandoc to create RTF?
-
-## Conclusion
-
-This setup works very well for my needs and collects a number of
-scattered bits of info about markdown and pandoc resume generation.
-Thanks especially to the inspiration of Mike White's resume which
-showed me this all was actually possible.
+`/cv/` is excluded from `robots.txt` and the page carries `noindex`. See the
+note in `layouts/robots.txt` about the limits of that.

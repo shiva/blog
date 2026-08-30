@@ -1,0 +1,4 @@
+<div id="header">
+    <a href="@@BASE@@/@@NAME@@.pdf" download>Download PDF</a>
+    <a href="@@BASE@@/@@NAME@@.docx" download>Download DOCX</a>
+</div>

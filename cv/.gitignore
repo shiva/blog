@@ -1,2 +1,7 @@
 *.log
 .DS_Store
+
+# generated from the .in templates by make
+res/header.html
+res/footer.html
+res/style.html

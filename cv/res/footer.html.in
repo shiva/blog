@@ -1,0 +1,5 @@
+<div id="footer">
+    Written in <a href="https://daringfireball.net/projects/markdown/">Markdown</a>,
+    built with <a href="https://pandoc.org/">Pandoc</a>.
+    Source at <a href="https://github.com/shiva/blog">github.com/shiva/blog</a> under <code>cv/</code>.
+</div>
