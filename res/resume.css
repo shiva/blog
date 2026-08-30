@@ -1,51 +1,183 @@
-body {
-    margin: auto;
-    width: 7.5in;
-    padding: .5in;
-    padding-bottom: 0;
-    font-family: "Open Sans", Georgia, serif;
-    color: #2E2B00;
-    background: #FBFBFB;
+/* Two-column resume layout: main content left, tinted sidebar right. */
+
+:root {
+    --ink:        #22303c;
+    --navy:       #1b3a6b;
+    --name:       #14315e;
+    --muted:      #4a5764;
+    --sidebar-bg: #e9f0fa;
+    --rule:       #ccd6e4;
+    --page:       #ffffff;
 }
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0 auto;
+    max-width: 8.5in;
+    font-family: "Lato", "Open Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: var(--ink);
+    background: var(--page);
+}
+
+/* ---- grid ------------------------------------------------------------ */
+
+.main, .sidebar {
+    /* pandoc emits these as sibling <div>s; body is the grid container */
+}
+
+body > .main    { grid-area: main; padding: 0.55in 0.35in 0.4in 0.6in; }
+body > .sidebar { grid-area: side; padding: 0.55in 0.45in 0.4in 0.4in;
+                  background: var(--sidebar-bg); }
+
+body {
+    display: grid;
+    grid-template-columns: 1fr 2.55in;
+    grid-template-areas:
+        "head head"
+        "main side"
+        "foot foot";
+    /* rows stretch so the sidebar tint runs the full height of the page */
+    min-height: 100vh;
+}
+
+#header { grid-area: head; }
+#footer { grid-area: foot; }
+
+/* ---- headings -------------------------------------------------------- */
 
 h1 {
-    font-family: 'Merriweather', Georgia, Serif;
+    margin: 0 0 .55rem;
+    font-size: 27pt;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--name);
 }
 
+/* Section headings: WORK EXPERIENCE, SKILLS, CONTACT ... */
 h2 {
-    margin-top: 2em;
-    font-family: 'Merriweather', Georgia, Serif;
+    margin: 1.5rem 0 .35rem;
+    font-size: 10.5pt;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--navy);
 }
 
+.main h2 { border-bottom: 1px solid var(--rule); padding-bottom: .3rem; }
+.sidebar h2:first-child, .main h2:first-of-type { margin-top: 1.1rem; }
+.sidebar h2 { border-bottom: 1px solid var(--rule); padding-bottom: .3rem; }
+
+/* Company line */
 h3 {
-    margin-top:0;
-    font-family: 'Merriweather', Georgia, Serif;
+    margin: .95rem 0 .1rem;
+    font-size: 11pt;
+    font-weight: 400;
 }
+h3 strong { font-weight: 800; }
 
+/* Job title + right-aligned dates */
 h4 {
-    margin-top:0;
-    font-family: 'Merriweather', Georgia, serif;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 0 0 .3rem;
+    font-size: 10.5pt;
+    font-weight: 400;
 }
 
-* {
-    clear: both;
-}
-a {
-    text-decoration: none;
-    color: #474519;
-}
+.dates { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-a:hover {
-    text-decoration: underline;
-}
+/* ---- body copy ------------------------------------------------------- */
 
-li {
-    margin-top: .2em;
+p { margin: 0 0 .6rem; }
+
+.main ul {
+    margin: 0 0 .5rem;
+    padding-left: 1.15rem;
 }
+.main li {
+    margin-bottom: .28rem;
+    padding-left: .15rem;
+}
+.main li::marker { color: var(--navy); content: "\25AA\00a0"; }
+
+a { color: var(--navy); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Previous experience: no bullets, dates flush right */
+.prior ul { list-style: none; padding-left: 0; }
+.prior li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: .18rem;
+}
+.prior li::marker { content: ""; }
+
+/* ---- sidebar --------------------------------------------------------- */
+
+.sidebar { font-size: 9.5pt; }
+.sidebar ul { list-style: none; margin: 0 0 .85rem; padding-left: 0; }
+.sidebar li { margin-bottom: .12rem; }
+.sidebar li::before { content: "\2022"; color: var(--navy); margin-right: .4em; }
+.sidebar p { margin: .8rem 0 .2rem; }
+.sidebar p em { font-style: italic; color: var(--ink); }
+.sidebar h2 + p { margin-top: .55rem; }
+
+/* Education entries are plain paragraphs */
+.sidebar h2#education + p,
+.sidebar h2#education ~ p { margin: .75rem 0 0; }
+
+/* ---- chrome (screen only) -------------------------------------------- */
+
+#header {
+    padding: .5rem .6rem 0;
+    font-size: 9pt;
+}
+#header a { margin-right: 1rem; }
 
 #footer {
-    padding-top: 1em;
-    font-size: 70%;
-    color: gray;
+    padding: 1rem .6rem;
+    font-size: 8.5pt;
+    color: #7a8894;
     text-align: center;
+}
+
+/* ---- print ----------------------------------------------------------- */
+
+@page { size: letter; margin: 0; }
+
+@media print {
+    html, body { background: var(--page); }
+    body {
+        max-width: none;
+        min-height: 100vh;
+        grid-template-areas: "main side";
+        grid-template-columns: 1fr 2.55in;
+    }
+    #header, #footer { display: none; }
+
+    /* keep the sidebar tint when printing */
+    body > .sidebar {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    h3, h4 { break-after: avoid; page-break-after: avoid; }
+    li     { break-inside: avoid; page-break-inside: avoid; }
+}
+
+/* ---- narrow screens -------------------------------------------------- */
+
+@media screen and (max-width: 40rem) {
+    body {
+        min-height: 0;
+        grid-template-columns: 1fr;
+        grid-template-areas: "head" "main" "side" "foot";
+    }
 }
