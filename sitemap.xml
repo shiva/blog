@@ -2,6 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://shiv.me/tags/ai/</loc>
+    <lastmod>2026-07-19T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://shiv.me/talks/example-talk/</loc>
+    <lastmod>2026-07-19T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://shiv.me/</loc>
+    <lastmod>2026-07-19T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://shiv.me/talks/scale-ai-with-specs/</loc>
+    <lastmod>2026-07-19T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://shiv.me/tags/specs/</loc>
+    <lastmod>2026-07-19T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://shiv.me/tags/</loc>
+    <lastmod>2026-07-19T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://shiv.me/tags/talks/</loc>
+    <lastmod>2026-07-19T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://shiv.me/talks/</loc>
+    <lastmod>2026-07-19T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://shiv.me/categories/</loc>
     <lastmod>2026-07-04T15:30:00-07:00</lastmod>
   </url><url>
@@ -9,9 +33,6 @@
     <lastmod>2026-07-04T15:30:00-07:00</lastmod>
   </url><url>
     <loc>https://shiv.me/tags/fable/</loc>
-    <lastmod>2026-07-04T15:30:00-07:00</lastmod>
-  </url><url>
-    <loc>https://shiv.me/</loc>
     <lastmod>2026-07-04T15:30:00-07:00</lastmod>
   </url><url>
     <loc>https://shiv.me/tags/hugo/</loc>
@@ -23,9 +44,6 @@
     <loc>https://shiv.me/posts/2026/one-from-two/</loc>
     <lastmod>2026-07-04T15:30:00-07:00</lastmod>
   </url><url>
-    <loc>https://shiv.me/tags/</loc>
-    <lastmod>2026-07-04T15:30:00-07:00</lastmod>
-  </url><url>
     <loc>https://shiv.me/categories/technology/</loc>
     <lastmod>2026-07-04T15:30:00-07:00</lastmod>
   </url><url>
@@ -34,9 +52,6 @@
   </url><url>
     <loc>https://shiv.me/posts/</loc>
     <lastmod>2026-07-04T15:30:00-07:00</lastmod>
-  </url><url>
-    <loc>https://shiv.me/tags/ai/</loc>
-    <lastmod>2026-06-07T00:17:00+05:30</lastmod>
   </url><url>
     <loc>https://shiv.me/tags/apple-silicon/</loc>
     <lastmod>2026-06-07T00:17:00+05:30</lastmod>

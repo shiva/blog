@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Talks on Shivanand Velmurugan — Product leader. Systems thinker.</title>
+		<link>https://shiv.me/talks/</link>
+		<description>Recent content in Talks on Shivanand Velmurugan — Product leader. Systems thinker.</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+			<copyright>© Shivanand Velmurugan</copyright>
+		
+		
+			<lastBuildDate>Sun, 19 Jul 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://shiv.me/talks/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Example Talk</title>
+				<link>https://shiv.me/talks/example-talk/</link>
+				<pubDate>Sun, 19 Jul 2026 00:00:00 +0000</pubDate>
+				<guid>https://shiv.me/talks/example-talk/</guid>
+				<description>&lt;h2 id=&#34;abstract&#34;&gt;Abstract&lt;/h2&gt;&#xA;&lt;p&gt;Everything below the frontmatter is normal markdown, rendered under the slides&#xA;and the recording. This is the place for the abstract, speaker notes worth&#xA;keeping, links, or a written version of the argument.&lt;/p&gt;&#xA;&lt;h2 id=&#34;how-the-page-assembles-itself&#34;&gt;How the page assembles itself&lt;/h2&gt;&#xA;&lt;p&gt;The layout shows sections only when the corresponding frontmatter exists:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;code&gt;deck&lt;/code&gt; or &lt;code&gt;deckUrl&lt;/code&gt; → an embedded, full-screen-able slide viewer&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;video&lt;/code&gt; → a responsive recording embed&lt;/li&gt;&#xA;&lt;li&gt;&lt;code&gt;resources&lt;/code&gt; → a link list&lt;/li&gt;&#xA;&lt;li&gt;body content → this section&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;So a talk with no recording yet is just this page without the video block. Add&#xA;the &lt;code&gt;video:&lt;/code&gt; line later and the section appears — nothing else needs to change.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Spec First: How to Collaborate with AI at Scale</title>
+				<link>https://shiv.me/talks/scale-ai-with-specs/</link>
+				<pubDate>Sun, 19 Jul 2026 00:00:00 +0000</pubDate>
+				<guid>https://shiv.me/talks/scale-ai-with-specs/</guid>
+				<description>&lt;h2 id=&#34;abstract&#34;&gt;Abstract&lt;/h2&gt;&#xA;&lt;p&gt;I have outpaced my own ability to organize intent, and the gap compounds every&#xA;week. Thirty-plus repos, tools, and prototypes in every stage of disarray. The&#xA;old way of keeping it straight — holding it in my head, syncing it in meetings —&#xA;stops working at that speed.&lt;/p&gt;&#xA;&lt;p&gt;The fix is to write the intent down as a shared object that runs two loops at&#xA;once: a local loop with my own agent, and a global loop where other people and&#xA;their agents sync to what I wrote, with no meeting required.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

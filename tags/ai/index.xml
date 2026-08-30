@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
-		<title>AI on Shivanand Velmurugan — Product leader. Systems thinker.</title>
+		<title>Ai on Shivanand Velmurugan — Product leader. Systems thinker.</title>
 		<link>https://shiv.me/tags/ai/</link>
-		<description>Recent content in AI on Shivanand Velmurugan — Product leader. Systems thinker.</description>
+		<description>Recent content in Ai on Shivanand Velmurugan — Product leader. Systems thinker.</description>
 		<generator>Hugo</generator>
 		<language>en</language>
 		
@@ -12,9 +12,16 @@
 			<copyright>© Shivanand Velmurugan</copyright>
 		
 		
-			<lastBuildDate>Sun, 07 Jun 2026 00:17:00 +0530</lastBuildDate>
+			<lastBuildDate>Sun, 19 Jul 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://shiv.me/tags/ai/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Spec First: How to Collaborate with AI at Scale</title>
+				<link>https://shiv.me/talks/scale-ai-with-specs/</link>
+				<pubDate>Sun, 19 Jul 2026 00:00:00 +0000</pubDate>
+				<guid>https://shiv.me/talks/scale-ai-with-specs/</guid>
+				<description>&lt;h2 id=&#34;abstract&#34;&gt;Abstract&lt;/h2&gt;&#xA;&lt;p&gt;I have outpaced my own ability to organize intent, and the gap compounds every&#xA;week. Thirty-plus repos, tools, and prototypes in every stage of disarray. The&#xA;old way of keeping it straight — holding it in my head, syncing it in meetings —&#xA;stops working at that speed.&lt;/p&gt;&#xA;&lt;p&gt;The fix is to write the intent down as a shared object that runs two loops at&#xA;once: a local loop with my own agent, and a global loop where other people and&#xA;their agents sync to what I wrote, with no meeting required.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>From Digger to DeepSeek: A Quest for Local Silicon</title>
 				<link>https://shiv.me/posts/2026/from-digger-to-deepseek/</link>
