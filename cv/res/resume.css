@@ -8,6 +8,17 @@
     --sidebar-bg: #e9f0fa;
     --rule:       #ccd6e4;
     --page:       #ffffff;
+
+    /* Density knobs. Tuned so the resume prints on a single page; see
+       README ("Fitting one page") before changing them. */
+    --fs:      8.25pt;    /* main column base size   */
+    --fs-side: 7.5pt;     /* sidebar base size       */
+    --lh:      1.24;    /* body line-height        */
+    --pad-y:   .30in;   /* top/bottom page padding */
+    --pad-x:   .46in;   /* side padding            */
+    --sec-gap: .62rem; /* space above a section heading */
+    --job-gap: .4rem;  /* space above a company block   */
+    --li-gap:  .05rem;   /* space between bullets   */
 }
 
 * { box-sizing: border-box; }
@@ -16,8 +27,8 @@ body {
     margin: 0 auto;
     max-width: 8.5in;
     font-family: "Lato", "Open Sans", "Helvetica Neue", Arial, sans-serif;
-    font-size: 10.5pt;
-    line-height: 1.45;
+    font-size: var(--fs);
+    line-height: var(--lh);
     color: var(--ink);
     background: var(--page);
 }
@@ -28,13 +39,15 @@ body {
     /* pandoc emits these as sibling <div>s; body is the grid container */
 }
 
-body > .main    { grid-area: main; padding: 0.55in 0.35in 0.4in 0.6in; }
-body > .sidebar { grid-area: side; padding: 0.55in 0.45in 0.4in 0.4in;
+body > .main    { grid-area: main;
+                  padding: var(--pad-y) calc(var(--pad-x) * .6) var(--pad-y) var(--pad-x); }
+body > .sidebar { grid-area: side;
+                  padding: var(--pad-y) var(--pad-x) var(--pad-y) calc(var(--pad-x) * .75);
                   background: var(--sidebar-bg); }
 
 body {
     display: grid;
-    grid-template-columns: 1fr 2.55in;
+    grid-template-columns: 1fr 2.25in;
     grid-template-areas:
         "head head"
         "main side"
@@ -49,8 +62,8 @@ body {
 /* ---- headings -------------------------------------------------------- */
 
 h1 {
-    margin: 0 0 .55rem;
-    font-size: 27pt;
+    margin: 0 0 .4rem;
+    font-size: 25pt;
     font-weight: 800;
     letter-spacing: -.01em;
     color: var(--name);
@@ -58,8 +71,8 @@ h1 {
 
 /* Section headings: WORK EXPERIENCE, SKILLS, CONTACT ... */
 h2 {
-    margin: 1.5rem 0 .35rem;
-    font-size: 10.5pt;
+    margin: var(--sec-gap) 0 .3rem;
+    font-size: 10pt;
     font-weight: 800;
     letter-spacing: .06em;
     text-transform: uppercase;
@@ -72,8 +85,8 @@ h2 {
 
 /* Company line */
 h3 {
-    margin: .95rem 0 .1rem;
-    font-size: 11pt;
+    margin: var(--job-gap) 0 .08rem;
+    font-size: 10.5pt;
     font-weight: 400;
 }
 h3 strong { font-weight: 800; }
@@ -84,8 +97,8 @@ h4 {
     justify-content: space-between;
     align-items: baseline;
     gap: 1rem;
-    margin: 0 0 .3rem;
-    font-size: 10.5pt;
+    margin: 0 0 .22rem;
+    font-size: 10pt;
     font-weight: 400;
 }
 
@@ -100,7 +113,7 @@ p { margin: 0 0 .6rem; }
     padding-left: 1.15rem;
 }
 .main li {
-    margin-bottom: .28rem;
+    margin-bottom: var(--li-gap);
     padding-left: .15rem;
 }
 .main li::marker { color: var(--navy); content: "\25AA\00a0"; }
@@ -121,7 +134,7 @@ a:hover { text-decoration: underline; }
 
 /* ---- sidebar --------------------------------------------------------- */
 
-.sidebar { font-size: 9.5pt; }
+.sidebar { font-size: var(--fs-side); }
 .sidebar ul { list-style: none; margin: 0 0 .85rem; padding-left: 0; }
 .sidebar li { margin-bottom: .12rem; }
 .sidebar li::before { content: "\2022"; color: var(--navy); margin-right: .4em; }
@@ -158,7 +171,7 @@ a:hover { text-decoration: underline; }
         max-width: none;
         min-height: 100vh;
         grid-template-areas: "main side";
-        grid-template-columns: 1fr 2.55in;
+        grid-template-columns: 1fr 2.25in;
     }
     #header, #footer { display: none; }
 
