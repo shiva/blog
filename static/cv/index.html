@@ -1,29 +1,363 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
-<title>Résumé — Shivanand Velmurugan</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://shiv.me/cv/">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:system-ui,-apple-system,sans-serif;line-height:1.6;background:#f6f2ea;color:#211d18;
-  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
-@media(prefers-color-scheme:dark){body{background:#11131f;color:#edeef7}}
-.box{max-width:34em;text-align:center}
-h1{font-size:clamp(28px,6vw,44px);letter-spacing:-.02em;margin-bottom:14px}
-p{color:#8a8275;margin-bottom:24px}
-@media(prefers-color-scheme:dark){p{color:#9095b6}}
-a{color:#1f5f8b;text-decoration:underline;text-underline-offset:3px}
-@media(prefers-color-scheme:dark){a{color:#5b9dd9}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Shivanand Velmurugan - Resume</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <style>
+  /* Two-column resume layout: main content left, tinted sidebar right. */
+
+  :root {
+      --ink:        #22303c;
+      --navy:       #1b3a6b;
+      --name:       #14315e;
+      --muted:      #4a5764;
+      --sidebar-bg: #e9f0fa;
+      --rule:       #ccd6e4;
+      --page:       #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+      margin: 0 auto;
+      max-width: 8.5in;
+      font-family: "Lato", "Open Sans", "Helvetica Neue", Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.45;
+      color: var(--ink);
+      background: var(--page);
+  }
+
+  /* ---- grid ------------------------------------------------------------ */
+
+  .main, .sidebar {
+      /* pandoc emits these as sibling <div>s; body is the grid container */
+  }
+
+  body > .main    { grid-area: main; padding: 0.55in 0.35in 0.4in 0.6in; }
+  body > .sidebar { grid-area: side; padding: 0.55in 0.45in 0.4in 0.4in;
+                    background: var(--sidebar-bg); }
+
+  body {
+      display: grid;
+      grid-template-columns: 1fr 2.55in;
+      grid-template-areas:
+          "head head"
+          "main side"
+          "foot foot";
+      /* rows stretch so the sidebar tint runs the full height of the page */
+      min-height: 100vh;
+  }
+
+  #header { grid-area: head; }
+  #footer { grid-area: foot; }
+
+  /* ---- headings -------------------------------------------------------- */
+
+  h1 {
+      margin: 0 0 .55rem;
+      font-size: 27pt;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      color: var(--name);
+  }
+
+  /* Section headings: WORK EXPERIENCE, SKILLS, CONTACT ... */
+  h2 {
+      margin: 1.5rem 0 .35rem;
+      font-size: 10.5pt;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--navy);
+  }
+
+  .main h2 { border-bottom: 1px solid var(--rule); padding-bottom: .3rem; }
+  .sidebar h2:first-child, .main h2:first-of-type { margin-top: 1.1rem; }
+  .sidebar h2 { border-bottom: 1px solid var(--rule); padding-bottom: .3rem; }
+
+  /* Company line */
+  h3 {
+      margin: .95rem 0 .1rem;
+      font-size: 11pt;
+      font-weight: 400;
+  }
+  h3 strong { font-weight: 800; }
+
+  /* Job title + right-aligned dates */
+  h4 {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin: 0 0 .3rem;
+      font-size: 10.5pt;
+      font-weight: 400;
+  }
+
+  .dates { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* ---- body copy ------------------------------------------------------- */
+
+  p { margin: 0 0 .6rem; }
+
+  .main ul {
+      margin: 0 0 .5rem;
+      padding-left: 1.15rem;
+  }
+  .main li {
+      margin-bottom: .28rem;
+      padding-left: .15rem;
+  }
+  .main li::marker { color: var(--navy); content: "\25AA\00a0"; }
+
+  a { color: var(--navy); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Previous experience: no bullets, dates flush right */
+  .prior ul { list-style: none; padding-left: 0; }
+  .prior li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: .18rem;
+  }
+  .prior li::marker { content: ""; }
+
+  /* ---- sidebar --------------------------------------------------------- */
+
+  .sidebar { font-size: 9.5pt; }
+  .sidebar ul { list-style: none; margin: 0 0 .85rem; padding-left: 0; }
+  .sidebar li { margin-bottom: .12rem; }
+  .sidebar li::before { content: "\2022"; color: var(--navy); margin-right: .4em; }
+  .sidebar p { margin: .8rem 0 .2rem; }
+  .sidebar p em { font-style: italic; color: var(--ink); }
+  .sidebar h2 + p { margin-top: .55rem; }
+
+  /* Education entries are plain paragraphs */
+  .sidebar h2#education + p,
+  .sidebar h2#education ~ p { margin: .75rem 0 0; }
+
+  /* ---- chrome (screen only) -------------------------------------------- */
+
+  #header {
+      padding: .5rem .6rem 0;
+      font-size: 9pt;
+  }
+  #header a { margin-right: 1rem; }
+
+  #footer {
+      padding: 1rem .6rem;
+      font-size: 8.5pt;
+      color: #7a8894;
+      text-align: center;
+  }
+
+  /* ---- print ----------------------------------------------------------- */
+
+  @page { size: letter; margin: 0; }
+
+  @media print {
+      html, body { background: var(--page); }
+      body {
+          max-width: none;
+          min-height: 100vh;
+          grid-template-areas: "main side";
+          grid-template-columns: 1fr 2.55in;
+      }
+      #header, #footer { display: none; }
+
+      /* keep the sidebar tint when printing */
+      body > .sidebar {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+      }
+
+      h3, h4 { break-after: avoid; page-break-after: avoid; }
+      li     { break-inside: avoid; page-break-inside: avoid; }
+  }
+
+  /* ---- narrow screens -------------------------------------------------- */
+
+  @media screen and (max-width: 40rem) {
+      body {
+          min-height: 0;
+          grid-template-columns: 1fr;
+          grid-template-areas: "head" "main" "side" "foot";
+      }
+  }
+  </style>
 </head>
 <body>
-  <div class="box">
-    <h1>Résumé</h1>
-    <p>Coming shortly. In the meantime, find me <a href="/">on the homepage</a>.</p>
-  </div>
+<div id="header">
+    <a href="/cv/resume-shiva.pdf" download>Download PDF</a>
+    <a href="/cv/resume-shiva.docx" download>Download DOCX</a>
+</div>
+<section id="shivanand-velmurugan" class="main">
+<h1>Shivanand Velmurugan</h1>
+<p>Accomplished Product Leader with 9+ years in product leadership roles
+and 20+ years of overall experience. Demonstrated success in driving
+product strategy and delivering significant growth in product revenue
+and profitability. Strong product management, capital allocation,
+forecasting, and pricing skills. Proven record of expanding product
+offerings, securing funding, building teams, and delivering successful
+product launches. Excellent communication and stakeholder
+management.</p>
+<h2 id="work-experience">Work Experience</h2>
+<h3 id="amazon-inc-aws-vancouver-canada"><strong>Amazon Inc
+(AWS),</strong> Vancouver, Canada</h3>
+<h4 id="sr.-technical-product-manager-2020-2025">Sr. Technical Product
+Manager <span class="dates">2020 – 2025</span></h4>
+<ul>
+<li>Drove product roadmap and strategy for AWS Serverless Messaging,
+which includes Amazon SNS and Amazon SQS, with a combined ARR of $300M
+and used by 1M+ customers worldwide across industries such as Software,
+Healthcare, Banking, Manufacturing, and Public Sector companies and
+organizations.</li>
+<li>Between 2020 and 2023, as the product manager for Amazon SNS, I grew
+ARR 7x from $16M to $100M+, by driving a new product strategy and
+re-branding Amazon Simple Notification Service mobile features as a new
+sub-product</li>
+<li>Secured executive funding for a team of 8 engineers and 2 managers,
+by delivering financial and strategic plans across 5 planning cycles
+(2020-2024), and 20+ launches</li>
+<li>Improved sales conversion rates by +20pts, and adoption by +15pts by
+setting up and driving sales pipeline reviews, private pricing
+agreements, and a customer success program working with sales teams</li>
+<li>Collaborated with global telecom regulators, phone carriers, and
+strategic partners to navigate regulatory changes across 14 countries,
+ensuring compliance and uninterrupted business operations</li>
+</ul>
+<h3 id="ge-digital-burnaby-british-columbia"><strong>GE
+Digital</strong>, Burnaby, British Columbia</h3>
+<h4 id="staff-technical-product-manager-2017-2019">Staff Technical
+Product Manager <span class="dates">2017 – 2019</span></h4>
+<ul>
+<li>Unlocked $100M addressable market share for GE Predix, by launching
+Predix AppEngine and Predix Studio, AI workflow and data ingestion
+products, for healthcare and aviation verticals</li>
+<li>Led the strategic transformation of product development processes
+for a startup acquired by GE, by collaborating with the CEO and senior
+leadership</li>
+<li>Developed product roadmap by instituting a product development
+process for a team of 120 engineers, designers, and DevOps teams</li>
+<li>Integrated the products with GE Asset Management product portfolio,
+by securing compliance with GDPR, HIPAA, and other industry
+standards</li>
+<li>Drove product quality initiatives, and reduced defects from 3000+ to
+under 200 in 1 year, with zero security defects</li>
+</ul>
+<h3 id="ericsson-inc.-burnaby-british-columbia"><strong>Ericsson
+Inc.,</strong> Burnaby, British Columbia</h3>
+<h4 id="product-ownertechnical-architect-2014-2017">Product
+Owner/Technical Architect <span class="dates">2014 – 2017</span></h4>
+<ul>
+<li>Secured executive buy-in for a 3-year project to develop a domain
+specific language and runtime to improve developer productivity for
+2000+ developers</li>
+<li>Hired and mentored 4 teams with 32 engineers in North America,
+Europe, and Asia</li>
+<li>Improved feature velocity 5 times, and the code base by -80%, by
+delivering a new developer framework to build 300+ process runtime for a
+telecom operating system</li>
+</ul>
+<h2 id="previous-experience">Previous Experience</h2>
+<div class="prior">
+<ul>
+<li><strong>Lead Engineer,</strong> Ericsson Inc/Redback Networks,
+Burnaby, Canada <span class="dates">2007 – 2014</span></li>
+<li><strong>Sr. Software Engineer,</strong> Novell Inc., Bangalore,
+India <span class="dates">2006 – 2007</span></li>
+<li><strong>Lead Engineer,</strong> HCL Technologies Ltd., Chennai,
+India <span class="dates">2002 – 2006</span></li>
+<li><strong>Software Engineer,</strong> Intec Solutions, Chennai, India
+<span class="dates">2001 – 2002</span></li>
+</ul>
+</div>
+</section>
+<div class="sidebar">
+<h2 id="contact">Contact</h2>
+<ul>
+<li>Vancouver, Canada</li>
+<li>+1 (778) 881- 2468</li>
+<li><a href="mailto:shvelmur@gmail.com">shvelmur@gmail.com</a></li>
+<li><a
+href="https://www.linkedin.com/in/vshivanand/">linkedin.com/in/vshivanand</a></li>
+</ul>
+<h2 id="skills">Skills</h2>
+<p><em>Product Skills:</em></p>
+<ul>
+<li>Product/Portfolio Strategy</li>
+<li>Product Pricing</li>
+<li>Forecasting</li>
+<li>Variance Analysis</li>
+<li>Compliance</li>
+<li>Regulatory Engagement</li>
+</ul>
+<p><em>Techniques:</em></p>
+<ul>
+<li>Change Management</li>
+<li>Financial Analysis</li>
+<li>Disruptive Innovation</li>
+<li>Lean Product Development</li>
+<li>Scrum and Agile practices</li>
+</ul>
+<p><em>Cloud:</em></p>
+<ul>
+<li>AWS, GCP and Azure products</li>
+<li>Cloud Foundry and UAA</li>
+</ul>
+<p><em>Programming Languages:</em></p>
+<ul>
+<li>C, C++, Java, Go</li>
+<li>JavaScript, Python, Perl, Ruby,</li>
+<li>ANTLR, Flex/Bison</li>
+<li>NETCONF, RESTCONF, SNMP, L2 and L3 networking protocols</li>
+</ul>
+<p><em>Languages:</em></p>
+<ul>
+<li>English (Native)</li>
+<li>Tamil (Native)</li>
+<li>French (Conversational)</li>
+</ul>
+<h2 id="education">Education</h2>
+<p>Pondicherry Engineering College, India <em>Bachelor of
+Technology</em></p>
+<p>Harvard School of Business, <em>Disruptive Strategy</em></p>
+</div>
+<div id="footer">
+    Written in <a href="https://daringfireball.net/projects/markdown/">Markdown</a>,
+    built with <a href="https://pandoc.org/">Pandoc</a>.
+    Source at <a href="https://github.com/shiva/blog">github.com/shiva/blog</a> under <code>cv/</code>.
+</div>
 </body>
 </html>
