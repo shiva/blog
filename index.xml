@@ -2267,7 +2267,7 @@
 				<link>https://shiv.me/photos/neon/</link>
 				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 				<guid>https://shiv.me/photos/neon/</guid>
-				<description></description>
+				<description>&lt;figure class=&#34;flickr&#34;&gt;&#xA;  &lt;a data-flickr-embed=&#34;true&#34; data-header=&#34;false&#34; data-footer=&#34;false&#34; href=&#34;https://www.flickr.com/photos/shvelmur/albums/72157623470742150&#34; title=&#34;Neon&#34;&gt;&#xA;    &lt;img src=&#34;https://live.staticflickr.com/4037/4371599587_c0214176ab_b.jpg&#34; width=&#34;800&#34; height=&#34;600&#34; alt=&#34;Neon&#34; loading=&#34;lazy&#34;&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/figure&gt;&#xA;&lt;script async src=&#34;https://embedr.flickr.com/assets/client-code.js&#34; charset=&#34;utf-8&#34;&gt;&lt;/script&gt;</description>
 			</item>
 			<item>
 				<title>People of GVRD</title>
@@ -2282,6 +2282,13 @@
 				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 				<guid>https://shiv.me/reading/</guid>
 				<description></description>
+			</item>
+			<item>
+				<title>Salt, Sun, and Sand</title>
+				<link>https://shiv.me/photos/salt-sun-and-sand/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://shiv.me/photos/salt-sun-and-sand/</guid>
+				<description>&lt;p&gt;Tunsia, an incredible land of warm, inviting, and hardy people. They take such pride in the little that grows in that terrain. Each household is invested in their Olive tree, one or an orchard full. In the coast, in the city of Sfax, they are proud of their unique cuisine, the fresh fish from the mediteranean. I wish we had dedicated more time to explore the place. We were there for my friend, Amed Medhioub&amp;rsquo;s wedding. What a whirlwind 4 days, and yet a lifetime of memories!&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Search</title>
