@@ -2,7 +2,7 @@
 
 <sup>Vancouver, British Columbia | +1 (778) 881-2468 | [shvelmur@gmail.com](mailto:shvelmur@gmail.com) | [LinkedIn](https://www.linkedin.com/in/vshivanand/) | [shiv.me](https://shiv.me)</sup>
 
-Principal Product Manager focused on schema and metadata strategy for Fabric Real-Time Intelligence and the broader messaging portfolio. Previously at AWS, I grew the Amazon SNS Application-to-Person business 7x, took product ownership of the full SNS portfolio, and added SQS in 2024, helping a $300M ARR business grow 20% that year. Before product, I spent sixteen years as an engineer and architect building operating systems, databases, and carrier-class networking solutions.
+Product leader with 20+ years of experience across networking, data, and messaging platforms and 11 years in product leadership. I have driven product strategy, growth, and execution across cloud and platform businesses, including a 7x expansion of Amazon SNS at AWS. I am currently driving schema and metadata strategy for Fabric Real-Time Intelligence and Azure Messaging products. My experience spans roadmap definition, capital allocation, forecasting, pricing, launch execution, and cross-functional leadership across engineering, design, and executive stakeholders. As an engineer and architect, I built router operating systems, data center and network management software, and invented programming languages and a distributed database for managing configuration for a carrier-class router.
 
 ## EXPERIENCE
 
