@@ -10,10 +10,9 @@ August 2026 so the résumé ships with the rest of the site.
 
     cv/                     source — NOT published (Hugo only publishes content/ and static/)
       resume-shiva.md       the résumé
-      res/resume.css        two-column layout + print rules + density knobs
+      res/resume.css        single-column layout + print rules + density knobs
       res/*.html.in         header/footer templates; @@BASE@@ is filled in by make
-      res/two-column.lua    docx: layout divs -> Word table
-      res/docx-layout.py    docx: borderless table, shaded sidebar, page margins
+      res/pagecheck.py      asserts the PDF is one page
     static/cv/              build output — published at /cv/
       index.html            the résumé page (CSS inlined, self-contained)
       resume-shiva.pdf
@@ -28,28 +27,28 @@ August 2026 so the résumé ships with the rest of the site.
 Requires `pandoc` and Google Chrome. The two-column layout is CSS, so the PDF is
 printed from the HTML with headless Chrome rather than generated through LaTeX.
 
-The DOCX is two-column as well, but it gets there differently. Pandoc's docx
-writer has no CSS, so `res/two-column.lua` rewrites the two layout divs into a
-Word table, and `res/docx-layout.py` then patches the OOXML to remove the table
-borders, shade the sidebar cell, and narrow the page margins. Word's own
-multi-column feature is deliberately not used: those are snaking columns, so
-the main content would spill into the sidebar.
+The DOCX needs no special handling: the layout is single-column, so Pandoc's
+docx writer produces the right shape on its own. (An earlier two-column version
+needed a Lua filter and an OOXML postprocessor to fake a sidebar with a Word
+table. Both are in git history if that layout ever comes back.)
 
 ## Fitting one page
 
-The résumé is meant to print on a single page, and the content currently fills
-it almost exactly. `res/resume.css` exposes the density knobs that control this
-as custom properties on `:root` — `--fs`, `--fs-side`, `--lh`, `--pad-y`,
-`--sec-gap`, `--job-gap`, `--li-gap` — plus the sidebar width in
-`grid-template-columns`.
+Single column, one page. Multi-column layouts are avoided on purpose: ATS
+parsers routinely interleave a sidebar into the main text flow, and the
+sidebar's natural content (a skills keyword list) is what a senior resume
+should de-emphasize anyway.
 
-The committed values were found by measuring, not by eye: at the current
-content length, 8.25pt is the largest base size that still fits. 8.5pt spills
-to a second page. If you add material, you will have to either buy the space
-back from the knobs or cut text elsewhere — the summary paragraph and the
-Amazon bullet list are the two largest blocks by a wide margin.
+The content fills the page to within a few millimetres. `res/resume.css`
+exposes the density knobs as custom properties on `:root` -- `--fs`, `--lh`,
+`--pad-y`, `--pad-x`, `--sec-gap`, `--job-gap`, `--li-gap`.
 
-    make check      # fails if the PDF is not exactly one page
+The committed values were found by measuring, not by eye. At 10pt the layout
+fits only with line-height at 1.24 and tight gaps; anything looser spills to a
+second page. If you add material, cut something else rather than shrinking the
+type, which is already at its floor for a printed resume.
+
+    make check      # fails unless the PDF is exactly one page
 
 Run it after any content change.
 

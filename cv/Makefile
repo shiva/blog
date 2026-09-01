@@ -38,22 +38,18 @@ $(OUT)/$(NAME).pdf: $(OUT)/index.html
 	"$(CHROME)" --headless --disable-gpu --no-pdf-header-footer \
 	    --print-to-pdf=$@ "file://$(abspath $<)"
 
-# Pandoc's docx writer has no CSS, so the layout divs are converted to a Word
-# table by the filter, then bordered/shaded into a sidebar by the postprocessor.
-$(OUT)/$(NAME).docx: $(NAME).md res/two-column.lua res/docx-layout.py | $(OUT)
-	pandoc -t docx --lua-filter=res/two-column.lua -o $@ $<
-	python3 res/docx-layout.py $@
+# Single-column now, so the docx writer needs no help: no filter, no OOXML
+# postprocessing. (Both lived here until the layout changed; see git history.)
+$(OUT)/$(NAME).docx: $(NAME).md | $(OUT)
+	pandoc -t docx -o $@ $<
 
 $(OUT):
 	mkdir -p $@
 
-# The resume is meant to be one page and the content fills it almost exactly,
-# so adding a bullet can silently push it to two. Guard against that.
+# Two pages is the target for an executive resume. Guard against a third,
+# which is where a resume starts getting skimmed instead of read.
 check: $(OUT)/$(NAME).pdf
-	@python3 -c "import re,sys; \
-	n=len(re.findall(rb'/Type\s*/Page[^s]', open('$<','rb').read())); \
-	print('PDF is %d page(s)' % n); \
-	sys.exit(0 if n == 1 else 'FAIL: resume must fit one page — adjust the density knobs in res/resume.css')"
+	@python3 res/pagecheck.py $<
 
 .PHONY: all html pdf docx check clean
 clean:

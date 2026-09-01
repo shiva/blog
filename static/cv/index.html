@@ -32,27 +32,27 @@
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="referrer" content="no-referrer">
   <style>
-  /* Two-column resume layout: main content left, tinted sidebar right. */
+  /* Single-column executive resume. Two pages by design: at VP scope, cramming
+     to one page costs the org-size and ownership signals a screen reads for.
+     Multi-column layouts are avoided on purpose, since ATS parsers routinely
+     interleave a sidebar into the main text flow. */
 
   :root {
-      --ink:        #22303c;
-      --navy:       #1b3a6b;
-      --name:       #14315e;
-      --muted:      #4a5764;
-      --sidebar-bg: #e9f0fa;
-      --rule:       #ccd6e4;
-      --page:       #ffffff;
+      --ink:    #1f2933;
+      --navy:   #1b3a6b;
+      --muted:  #55606b;
+      --rule:   #c7d0dc;
+      --page:   #ffffff;
 
-      /* Density knobs. Tuned so the resume prints on a single page; see
-         README ("Fitting one page") before changing them. */
-      --fs:      8.25pt;    /* main column base size   */
-      --fs-side: 7.5pt;     /* sidebar base size       */
-      --lh:      1.24;    /* body line-height        */
-      --pad-y:   .30in;   /* top/bottom page padding */
-      --pad-x:   .46in;   /* side padding            */
-      --sec-gap: .62rem; /* space above a section heading */
-      --job-gap: .4rem;  /* space above a company block   */
-      --li-gap:  .05rem;   /* space between bullets   */
+      /* Density knobs. Tuned so the resume prints on two pages; see README
+         ("Fitting the page") before changing them. */
+      --fs:       10pt;
+      --lh:       1.23;
+      --pad-y:    .28in;
+      --pad-x:    .48in;
+      --sec-gap:  .55rem;   /* above a section heading  */
+      --job-gap:  .36rem;    /* above a company block    */
+      --li-gap:   .1rem;    /* between bullets          */
   }
 
   * { box-sizing: border-box; }
@@ -60,6 +60,7 @@
   body {
       margin: 0 auto;
       max-width: 8.5in;
+      padding: var(--pad-y) var(--pad-x);
       font-family: "Lato", "Open Sans", "Helvetica Neue", Arial, sans-serif;
       font-size: var(--fs);
       line-height: var(--lh);
@@ -67,166 +68,96 @@
       background: var(--page);
   }
 
-  /* ---- grid ------------------------------------------------------------ */
-
-  .main, .sidebar {
-      /* pandoc emits these as sibling <div>s; body is the grid container */
-  }
-
-  body > .main    { grid-area: main;
-                    padding: var(--pad-y) calc(var(--pad-x) * .6) var(--pad-y) var(--pad-x); }
-  body > .sidebar { grid-area: side;
-                    padding: var(--pad-y) var(--pad-x) var(--pad-y) calc(var(--pad-x) * .75);
-                    background: var(--sidebar-bg); }
-
-  body {
-      display: grid;
-      grid-template-columns: 1fr 2.25in;
-      grid-template-areas:
-          "head head"
-          "main side"
-          "foot foot";
-      /* rows stretch so the sidebar tint runs the full height of the page */
-      min-height: 100vh;
-  }
-
-  #header { grid-area: head; }
-  #footer { grid-area: foot; }
-
-  /* ---- headings -------------------------------------------------------- */
+  /* ---- name and contact ------------------------------------------------- */
 
   h1 {
-      margin: 0 0 .4rem;
-      font-size: 25pt;
+      margin: 0 0 .3rem;
+      font-size: 21pt;
       font-weight: 800;
-      letter-spacing: -.01em;
-      color: var(--name);
+      letter-spacing: .01em;
+      color: var(--navy);
   }
 
-  /* Section headings: WORK EXPERIENCE, SKILLS, CONTACT ... */
+  h1 + p sup, sup { font-size: 8.5pt; color: var(--muted); }
+  h1 + p { margin: 0 0 .7rem; }
+
+  /* ---- section headings ------------------------------------------------- */
+
   h2 {
-      margin: var(--sec-gap) 0 .3rem;
+      margin: var(--sec-gap) 0 .45rem;
+      padding-bottom: .22rem;
+      border-bottom: 1.5px solid var(--navy);
       font-size: 10pt;
       font-weight: 800;
-      letter-spacing: .06em;
+      letter-spacing: .08em;
       text-transform: uppercase;
       color: var(--navy);
   }
 
-  .main h2 { border-bottom: 1px solid var(--rule); padding-bottom: .3rem; }
-  .sidebar h2:first-child, .main h2:first-of-type { margin-top: 1.1rem; }
-  .sidebar h2 { border-bottom: 1px solid var(--rule); padding-bottom: .3rem; }
+  /* ---- roles ------------------------------------------------------------ */
 
-  /* Company line */
-  h3 {
-      margin: var(--job-gap) 0 .08rem;
-      font-size: 10.5pt;
-      font-weight: 400;
-  }
-  h3 strong { font-weight: 800; }
-
-  /* Job title + right-aligned dates */
-  h4 {
+  /* Company line: bold employer, then location, dates flush right. */
+  p:has(> .dates) {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 1rem;
-      margin: 0 0 .22rem;
-      font-size: 10pt;
-      font-weight: 400;
+      margin: var(--job-gap) 0 .1rem;
+  }
+  .dates {
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
   }
 
-  .dates { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  /* Job title */
+  p > strong:only-child { font-size: 10.5pt; }
 
-  /* ---- body copy ------------------------------------------------------- */
+  /* Scope line under the title */
+  em { color: var(--muted); }
 
-  p { margin: 0 0 .6rem; }
+  /* ---- body copy -------------------------------------------------------- */
 
-  .main ul {
-      margin: 0 0 .5rem;
-      padding-left: 1.15rem;
-  }
-  .main li {
-      margin-bottom: var(--li-gap);
-      padding-left: .15rem;
-  }
-  .main li::marker { color: var(--navy); content: "\25AA\00a0"; }
+  p { margin: 0 0 .5rem; }
+
+  ul { margin: .15rem 0 .5rem; padding-left: 1.05rem; }
+  li { margin-bottom: var(--li-gap); padding-left: .1rem; }
+  li::marker { color: var(--navy); }
 
   a { color: var(--navy); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
-  /* Previous experience: no bullets, dates flush right */
-  .prior ul { list-style: none; padding-left: 0; }
-  .prior li {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      margin-bottom: .18rem;
+  code {
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: .92em;
   }
-  .prior li::marker { content: ""; }
 
-  /* ---- sidebar --------------------------------------------------------- */
+  /* ---- chrome (screen only) --------------------------------------------- */
 
-  .sidebar { font-size: var(--fs-side); }
-  .sidebar ul { list-style: none; margin: 0 0 .85rem; padding-left: 0; }
-  .sidebar li { margin-bottom: .12rem; }
-  .sidebar li::before { content: "\2022"; color: var(--navy); margin-right: .4em; }
-  .sidebar p { margin: .8rem 0 .2rem; }
-  .sidebar p em { font-style: italic; color: var(--ink); }
-  .sidebar h2 + p { margin-top: .55rem; }
-
-  /* Education entries are plain paragraphs */
-  .sidebar h2#education + p,
-  .sidebar h2#education ~ p { margin: .75rem 0 0; }
-
-  /* ---- chrome (screen only) -------------------------------------------- */
-
-  #header {
-      padding: .5rem .6rem 0;
-      font-size: 9pt;
-  }
+  #header { font-size: 9pt; margin-bottom: .8rem; }
   #header a { margin-right: 1rem; }
 
   #footer {
-      padding: 1rem .6rem;
+      margin-top: 1.4rem;
+      padding-top: .6rem;
+      border-top: 1px solid var(--rule);
       font-size: 8.5pt;
       color: #7a8894;
       text-align: center;
   }
 
-  /* ---- print ----------------------------------------------------------- */
+  /* ---- print ------------------------------------------------------------ */
 
-  @page { size: letter; margin: 0; }
+  @page { size: letter; margin: .28in .48in; }
 
   @media print {
-      html, body { background: var(--page); }
-      body {
-          max-width: none;
-          min-height: 100vh;
-          grid-template-areas: "main side";
-          grid-template-columns: 1fr 2.25in;
-      }
+      body { max-width: none; padding: 0; }
       #header, #footer { display: none; }
 
-      /* keep the sidebar tint when printing */
-      body > .sidebar {
-          -webkit-print-color-adjust: exact;
-          print-color-adjust: exact;
-      }
-
-      h3, h4 { break-after: avoid; page-break-after: avoid; }
-      li     { break-inside: avoid; page-break-inside: avoid; }
-  }
-
-  /* ---- narrow screens -------------------------------------------------- */
-
-  @media screen and (max-width: 40rem) {
-      body {
-          min-height: 0;
-          grid-template-columns: 1fr;
-          grid-template-areas: "head" "main" "side" "foot";
-      }
+      h2 { break-after: avoid; page-break-after: avoid; }
+      p:has(> .dates) { break-after: avoid; page-break-after: avoid; }
+      li { break-inside: avoid; page-break-inside: avoid; }
+      ul { break-before: avoid; page-break-before: avoid; }
   }
   </style>
 </head>
@@ -235,138 +166,98 @@
     <a href="/cv/resume-shiva.pdf" download>Download PDF</a>
     <a href="/cv/resume-shiva.docx" download>Download DOCX</a>
 </div>
-<section id="shivanand-velmurugan" class="main">
-<h1>Shivanand Velmurugan</h1>
-<p>Accomplished Product Leader with 9+ years in product leadership roles
-and 20+ years of overall experience. Demonstrated success in driving
-product strategy and delivering significant growth in product revenue
-and profitability. Strong product management, capital allocation,
-forecasting, and pricing skills. Proven record of expanding product
-offerings, securing funding, building teams, and delivering successful
-product launches. Excellent communication and stakeholder
-management.</p>
-<h2 id="work-experience">Work Experience</h2>
-<h3 id="amazon-inc-aws-vancouver-canada"><strong>Amazon Inc
-(AWS),</strong> Vancouver, Canada</h3>
-<h4 id="sr.-technical-product-manager-2020-2025">Sr. Technical Product
-Manager <span class="dates">2020 – 2025</span></h4>
+<h1 id="shivanand-velmurugan">SHIVANAND VELMURUGAN</h1>
+<p><sup>Vancouver, British Columbia | +1 (778) 881-2468 | <a
+href="mailto:shvelmur@gmail.com">shvelmur@gmail.com</a> | <a
+href="https://www.linkedin.com/in/vshivanand/">LinkedIn</a> | <a
+href="https://shiv.me">shiv.me</a></sup></p>
+<p>Principal Product Manager at Microsoft. Restarted a schema initiative
+that had stalled for two years, won executive backing for an Eventstream
+rewrite, and drove it AI-first from ideation to launch. Owns schema and
+metadata strategy across Fabric Real-Time Intelligence and the wider
+messaging portfolio. Before Microsoft, grew the Amazon SNS
+Application-to-Person line 7x, then took product ownership of all of SNS
+and added SQS in 2024, a $300M ARR portfolio that grew 20% that year.
+Sixteen years as an engineer and architect before product, building
+operating systems, databases, and compilers for carrier-class
+networking.</p>
+<h2 id="experience">EXPERIENCE</h2>
+<p><strong>MICROSOFT</strong>, Vancouver <span class="dates">Jan 2025 -
+Current</span></p>
+<p><strong>Principal Product Manager, Fabric Real-Time
+Intelligence</strong></p>
 <ul>
-<li>Drove product roadmap and strategy for AWS Serverless Messaging,
-which includes Amazon SNS and Amazon SQS, with a combined ARR of $300M
-and used by 1M+ customers worldwide across industries such as Software,
-Healthcare, Banking, Manufacturing, and Public Sector companies and
-organizations.</li>
-<li>Between 2020 and 2023, as the product manager for Amazon SNS, I grew
-ARR 7x from $16M to $100M+, by driving a new product strategy and
-re-branding Amazon Simple Notification Service mobile features as a new
-sub-product</li>
-<li>Secured executive funding for a team of 8 engineers and 2 managers,
-by delivering financial and strategic plans across 5 planning cycles
-(2020-2024), and 20+ launches</li>
-<li>Improved sales conversion rates by +20pts, and adoption by +15pts by
-setting up and driving sales pipeline reviews, private pricing
-agreements, and a customer success program working with sales teams</li>
-<li>Collaborated with global telecom regulators, phone carriers, and
-strategic partners to navigate regulatory changes across 14 countries,
-ensuring compliance and uninterrupted business operations</li>
+<li>Took over a schema initiative stalled for two years, won executive
+funding for an Eventstream rewrite, and ran it AI-first from ideation
+through prototyping to delivery. Shipped complete, GA planned.</li>
+<li>Defined and shipped Schema Registry for Fabric Real-Time
+Intelligence across Avro SchemaSets, Eventstream, EventHub, CDC, and
+KQL. In public preview at 5K monthly active users, up 300% in six
+months.</li>
+<li>Built EventSchemaSet as an xRegistry serialization, aligning
+Microsoft with an open CNCF standard rather than a proprietary format,
+and opening a migration path for customers moving off Confluent Schema
+Registry.</li>
+<li>Took on business continuity and disaster recovery after a leadership
+change, and folded it into a single schema and resilience portfolio.
+[[SCOPE: what BCDR covers, any availability or compliance target]]</li>
+<li>Presented adoption results to a partner director audience to secure
+cross-org investment. [[OUTCOME: what was funded or agreed]]</li>
+<li>[[ENGINEERING SCOPE: engineers and PMs the portfolio spans, and how
+many partner teams or orgs]]</li>
 </ul>
-<h3 id="ge-digital-burnaby-british-columbia"><strong>GE
-Digital</strong>, Burnaby, British Columbia</h3>
-<h4 id="staff-technical-product-manager-2017-2019">Staff Technical
-Product Manager <span class="dates">2017 – 2019</span></h4>
+<p><strong>AMAZON WEB SERVICES</strong>, Vancouver <span
+class="dates">Jan 2020 - Jan 2025</span></p>
+<p><strong>Senior Technical Product Manager, Amazon SNS and
+SQS</strong></p>
 <ul>
-<li>Unlocked $100M addressable market share for GE Predix, by launching
-Predix AppEngine and Predix Studio, AI workflow and data ingestion
-products, for healthcare and aviation verticals</li>
-<li>Led the strategic transformation of product development processes
-for a startup acquired by GE, by collaborating with the CEO and senior
-leadership</li>
-<li>Developed product roadmap by instituting a product development
-process for a team of 120 engineers, designers, and DevOps teams</li>
-<li>Integrated the products with GE Asset Management product portfolio,
-by securing compliance with GDPR, HIPAA, and other industry
-standards</li>
-<li>Drove product quality initiatives, and reduced defects from 3000+ to
-under 200 in 1 year, with zero security defects</li>
+<li>Grew SNS Application-to-Person 7x after rebranding the mobile
+feature set as a standalone product, then took ownership of all of SNS
+and added SQS, carrying a $300M portfolio to 20% growth in 2024.</li>
+<li>Built the financial models and forecasts that won executive funding
+across four planning cycles, for a team of eight engineers, a program
+manager, and a general manager.</li>
+<li>Expanded availability to 20 AWS regions and 178 countries, growing
+weekly active customers from 55K to 270K.</li>
+<li>Negotiated with regulators, mobile carriers, and partners through
+regulatory change in 14 countries, keeping the product compliant and
+available.</li>
+<li>Built a sales pipeline and customer success mechanism that moved
+conversion from 17% to 57%.</li>
 </ul>
-<h3 id="ericsson-inc.-burnaby-british-columbia"><strong>Ericsson
-Inc.,</strong> Burnaby, British Columbia</h3>
-<h4 id="product-ownertechnical-architect-2014-2017">Product
-Owner/Technical Architect <span class="dates">2014 – 2017</span></h4>
+<p><strong>GE DIGITAL</strong>, Burnaby <span class="dates">2017 -
+2019</span></p>
+<p><strong>Staff Technical Product Manager, Predix AppEngine and Predix
+Studio</strong></p>
 <ul>
-<li>Secured executive buy-in for a 3-year project to develop a domain
-specific language and runtime to improve developer productivity for
-2000+ developers</li>
-<li>Hired and mentored 4 teams with 32 engineers in North America,
-Europe, and Asia</li>
-<li>Improved feature velocity 5 times, and the code base by -80%, by
-delivering a new developer framework to build 300+ process runtime for a
-telecom operating system</li>
+<li>Opened the Predix platform to the healthcare and aviation verticals
+through architectural change, and took open security issues from over
+1,000 to zero and open bugs from over 3,000 to under 200 in a year.</li>
 </ul>
-<h2 id="previous-experience">Previous Experience</h2>
-<div class="prior">
+<p><strong>ERICSSON, REDBACK NETWORKS, NOVELL, HCL, INTEC</strong>,
+Burnaby and India <span class="dates">2001 - 2017</span></p>
+<p><strong>Product Owner</strong> (2014-2017) | <strong>Engineer and
+Architect</strong> (2001-2014)</p>
+<p>Set strategy and roadmap for declarative application development on
+the IPOS carrier-class router OS, and secured executive investment in
+multi-year infrastructure work. Built its schema-based data management
+layer and a transactional datastore with record-level locking,
+established the Ericsson Common Information Model as the IPOS modeling
+standard, and built teams across North America and East Asia.</p>
+<h2 id="industry-presence">INDUSTRY PRESENCE</h2>
 <ul>
-<li><strong>Lead Engineer,</strong> Ericsson Inc/Redback Networks,
-Burnaby, Canada <span class="dates">2007 – 2014</span></li>
-<li><strong>Sr. Software Engineer,</strong> Novell Inc., Bangalore,
-India <span class="dates">2006 – 2007</span></li>
-<li><strong>Lead Engineer,</strong> HCL Technologies Ltd., Chennai,
-India <span class="dates">2002 – 2006</span></li>
-<li><strong>Software Engineer,</strong> Intec Solutions, Chennai, India
-<span class="dates">2001 – 2002</span></li>
+<li>Contributor, CNCF xRegistry working group. Authored the proposal for
+an <code>agent</code> resource type as a cross-vendor standard for agent
+definitions.</li>
+<li>Conference speaker, most recently “Spec First: How to Collaborate
+with AI at Scale” (2026). [[CONFIRM VENUES: KubeCon, re:Invent, dates]]
+Writes on schema systems and data infrastructure at blog.shiv.me.</li>
 </ul>
-</div>
-</section>
-<div class="sidebar">
-<h2 id="contact">Contact</h2>
-<ul>
-<li>Vancouver, Canada</li>
-<li>+1 (778) 881- 2468</li>
-<li><a href="mailto:shvelmur@gmail.com">shvelmur@gmail.com</a></li>
-<li><a
-href="https://www.linkedin.com/in/vshivanand/">linkedin.com/in/vshivanand</a></li>
-</ul>
-<h2 id="skills">Skills</h2>
-<p><em>Product Skills:</em></p>
-<ul>
-<li>Product/Portfolio Strategy</li>
-<li>Product Pricing</li>
-<li>Forecasting</li>
-<li>Variance Analysis</li>
-<li>Compliance</li>
-<li>Regulatory Engagement</li>
-</ul>
-<p><em>Techniques:</em></p>
-<ul>
-<li>Change Management</li>
-<li>Financial Analysis</li>
-<li>Disruptive Innovation</li>
-<li>Lean Product Development</li>
-<li>Scrum and Agile practices</li>
-</ul>
-<p><em>Cloud:</em></p>
-<ul>
-<li>AWS, GCP and Azure products</li>
-<li>Cloud Foundry and UAA</li>
-</ul>
-<p><em>Programming Languages:</em></p>
-<ul>
-<li>C, C++, Java, Go</li>
-<li>JavaScript, Python, Perl, Ruby,</li>
-<li>ANTLR, Flex/Bison</li>
-<li>NETCONF, RESTCONF, SNMP, L2 and L3 networking protocols</li>
-</ul>
-<p><em>Languages:</em></p>
-<ul>
-<li>English (Native)</li>
-<li>Tamil (Native)</li>
-<li>French (Conversational)</li>
-</ul>
-<h2 id="education">Education</h2>
-<p>Pondicherry Engineering College, India <em>Bachelor of
-Technology</em></p>
-<p>Harvard School of Business, <em>Disruptive Strategy</em></p>
-</div>
+<h2 id="education">EDUCATION</h2>
+<p><strong>Bachelor of Technology</strong>, Electrical and Electronics
+Engineering, Pondicherry Engineering College | <strong>Disruptive
+Strategy</strong>, Clayton Christensen, Harvard Business School
+Online</p>
 <div id="footer">
     Written in <a href="https://daringfireball.net/projects/markdown/">Markdown</a>,
     built with <a href="https://pandoc.org/">Pandoc</a>.

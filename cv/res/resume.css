@@ -1,24 +1,24 @@
-/* Two-column resume layout: main content left, tinted sidebar right. */
+/* Single-column executive resume. Two pages by design: at VP scope, cramming
+   to one page costs the org-size and ownership signals a screen reads for.
+   Multi-column layouts are avoided on purpose, since ATS parsers routinely
+   interleave a sidebar into the main text flow. */
 
 :root {
-    --ink:        #22303c;
-    --navy:       #1b3a6b;
-    --name:       #14315e;
-    --muted:      #4a5764;
-    --sidebar-bg: #e9f0fa;
-    --rule:       #ccd6e4;
-    --page:       #ffffff;
+    --ink:    #1f2933;
+    --navy:   #1b3a6b;
+    --muted:  #55606b;
+    --rule:   #c7d0dc;
+    --page:   #ffffff;
 
-    /* Density knobs. Tuned so the resume prints on a single page; see
-       README ("Fitting one page") before changing them. */
-    --fs:      8.25pt;    /* main column base size   */
-    --fs-side: 7.5pt;     /* sidebar base size       */
-    --lh:      1.24;    /* body line-height        */
-    --pad-y:   .30in;   /* top/bottom page padding */
-    --pad-x:   .46in;   /* side padding            */
-    --sec-gap: .62rem; /* space above a section heading */
-    --job-gap: .4rem;  /* space above a company block   */
-    --li-gap:  .05rem;   /* space between bullets   */
+    /* Density knobs. Tuned so the resume prints on two pages; see README
+       ("Fitting the page") before changing them. */
+    --fs:       10pt;
+    --lh:       1.23;
+    --pad-y:    .28in;
+    --pad-x:    .48in;
+    --sec-gap:  .55rem;   /* above a section heading  */
+    --job-gap:  .36rem;    /* above a company block    */
+    --li-gap:   .1rem;    /* between bullets          */
 }
 
 * { box-sizing: border-box; }
@@ -26,6 +26,7 @@
 body {
     margin: 0 auto;
     max-width: 8.5in;
+    padding: var(--pad-y) var(--pad-x);
     font-family: "Lato", "Open Sans", "Helvetica Neue", Arial, sans-serif;
     font-size: var(--fs);
     line-height: var(--lh);
@@ -33,164 +34,94 @@ body {
     background: var(--page);
 }
 
-/* ---- grid ------------------------------------------------------------ */
-
-.main, .sidebar {
-    /* pandoc emits these as sibling <div>s; body is the grid container */
-}
-
-body > .main    { grid-area: main;
-                  padding: var(--pad-y) calc(var(--pad-x) * .6) var(--pad-y) var(--pad-x); }
-body > .sidebar { grid-area: side;
-                  padding: var(--pad-y) var(--pad-x) var(--pad-y) calc(var(--pad-x) * .75);
-                  background: var(--sidebar-bg); }
-
-body {
-    display: grid;
-    grid-template-columns: 1fr 2.25in;
-    grid-template-areas:
-        "head head"
-        "main side"
-        "foot foot";
-    /* rows stretch so the sidebar tint runs the full height of the page */
-    min-height: 100vh;
-}
-
-#header { grid-area: head; }
-#footer { grid-area: foot; }
-
-/* ---- headings -------------------------------------------------------- */
+/* ---- name and contact ------------------------------------------------- */
 
 h1 {
-    margin: 0 0 .4rem;
-    font-size: 25pt;
+    margin: 0 0 .3rem;
+    font-size: 21pt;
     font-weight: 800;
-    letter-spacing: -.01em;
-    color: var(--name);
+    letter-spacing: .01em;
+    color: var(--navy);
 }
 
-/* Section headings: WORK EXPERIENCE, SKILLS, CONTACT ... */
+h1 + p sup, sup { font-size: 8.5pt; color: var(--muted); }
+h1 + p { margin: 0 0 .7rem; }
+
+/* ---- section headings ------------------------------------------------- */
+
 h2 {
-    margin: var(--sec-gap) 0 .3rem;
+    margin: var(--sec-gap) 0 .45rem;
+    padding-bottom: .22rem;
+    border-bottom: 1.5px solid var(--navy);
     font-size: 10pt;
     font-weight: 800;
-    letter-spacing: .06em;
+    letter-spacing: .08em;
     text-transform: uppercase;
     color: var(--navy);
 }
 
-.main h2 { border-bottom: 1px solid var(--rule); padding-bottom: .3rem; }
-.sidebar h2:first-child, .main h2:first-of-type { margin-top: 1.1rem; }
-.sidebar h2 { border-bottom: 1px solid var(--rule); padding-bottom: .3rem; }
+/* ---- roles ------------------------------------------------------------ */
 
-/* Company line */
-h3 {
-    margin: var(--job-gap) 0 .08rem;
-    font-size: 10.5pt;
-    font-weight: 400;
-}
-h3 strong { font-weight: 800; }
-
-/* Job title + right-aligned dates */
-h4 {
+/* Company line: bold employer, then location, dates flush right. */
+p:has(> .dates) {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 1rem;
-    margin: 0 0 .22rem;
-    font-size: 10pt;
-    font-weight: 400;
+    margin: var(--job-gap) 0 .1rem;
+}
+.dates {
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
-.dates { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Job title */
+p > strong:only-child { font-size: 10.5pt; }
 
-/* ---- body copy ------------------------------------------------------- */
+/* Scope line under the title */
+em { color: var(--muted); }
 
-p { margin: 0 0 .6rem; }
+/* ---- body copy -------------------------------------------------------- */
 
-.main ul {
-    margin: 0 0 .5rem;
-    padding-left: 1.15rem;
-}
-.main li {
-    margin-bottom: var(--li-gap);
-    padding-left: .15rem;
-}
-.main li::marker { color: var(--navy); content: "\25AA\00a0"; }
+p { margin: 0 0 .5rem; }
+
+ul { margin: .15rem 0 .5rem; padding-left: 1.05rem; }
+li { margin-bottom: var(--li-gap); padding-left: .1rem; }
+li::marker { color: var(--navy); }
 
 a { color: var(--navy); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-/* Previous experience: no bullets, dates flush right */
-.prior ul { list-style: none; padding-left: 0; }
-.prior li {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    margin-bottom: .18rem;
+code {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: .92em;
 }
-.prior li::marker { content: ""; }
 
-/* ---- sidebar --------------------------------------------------------- */
+/* ---- chrome (screen only) --------------------------------------------- */
 
-.sidebar { font-size: var(--fs-side); }
-.sidebar ul { list-style: none; margin: 0 0 .85rem; padding-left: 0; }
-.sidebar li { margin-bottom: .12rem; }
-.sidebar li::before { content: "\2022"; color: var(--navy); margin-right: .4em; }
-.sidebar p { margin: .8rem 0 .2rem; }
-.sidebar p em { font-style: italic; color: var(--ink); }
-.sidebar h2 + p { margin-top: .55rem; }
-
-/* Education entries are plain paragraphs */
-.sidebar h2#education + p,
-.sidebar h2#education ~ p { margin: .75rem 0 0; }
-
-/* ---- chrome (screen only) -------------------------------------------- */
-
-#header {
-    padding: .5rem .6rem 0;
-    font-size: 9pt;
-}
+#header { font-size: 9pt; margin-bottom: .8rem; }
 #header a { margin-right: 1rem; }
 
 #footer {
-    padding: 1rem .6rem;
+    margin-top: 1.4rem;
+    padding-top: .6rem;
+    border-top: 1px solid var(--rule);
     font-size: 8.5pt;
     color: #7a8894;
     text-align: center;
 }
 
-/* ---- print ----------------------------------------------------------- */
+/* ---- print ------------------------------------------------------------ */
 
-@page { size: letter; margin: 0; }
+@page { size: letter; margin: .28in .48in; }
 
 @media print {
-    html, body { background: var(--page); }
-    body {
-        max-width: none;
-        min-height: 100vh;
-        grid-template-areas: "main side";
-        grid-template-columns: 1fr 2.25in;
-    }
+    body { max-width: none; padding: 0; }
     #header, #footer { display: none; }
 
-    /* keep the sidebar tint when printing */
-    body > .sidebar {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-
-    h3, h4 { break-after: avoid; page-break-after: avoid; }
-    li     { break-inside: avoid; page-break-inside: avoid; }
-}
-
-/* ---- narrow screens -------------------------------------------------- */
-
-@media screen and (max-width: 40rem) {
-    body {
-        min-height: 0;
-        grid-template-columns: 1fr;
-        grid-template-areas: "head" "main" "side" "foot";
-    }
+    h2 { break-after: avoid; page-break-after: avoid; }
+    p:has(> .dates) { break-after: avoid; page-break-after: avoid; }
+    li { break-inside: avoid; page-break-inside: avoid; }
+    ul { break-before: avoid; page-break-before: avoid; }
 }
