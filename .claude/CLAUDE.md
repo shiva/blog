@@ -27,6 +27,22 @@ button), `.gbtn` (outline button), `.pill`, `.out` (link list), `.meta`, `.tag`.
 rows, and renders a `cards:` frontmatter array as a card grid. A section index
 often needs no custom layout at all.
 
+## Shortcodes
+
+`layouts/shortcodes/flickr.html` embeds a Flickr album or photo:
+
+```
+{{< flickr url="https://www.flickr.com/photos/<user>/albums/<id>" >}}
+```
+
+It calls Flickr's oEmbed endpoint **at build time** for the poster frame,
+dimensions and title, then emits the `data-flickr-embed` anchor plus one
+`embedr.flickr.com` script per page. Overrides: `src`/`width`/`height` (skips
+the network call), `title`, `caption`, `embed="false"` (linked thumbnail, no
+JS), `header`/`footer` (`"true"` keeps Flickr's chrome). A failed lookup warns
+and degrades to a plain link — it never breaks the build. Note the embedr
+script is third-party JS that loads on page view, unlike the video embeds.
+
 ## Presentations
 
 Source lives in `presentations/`; see its README for the full workflow.

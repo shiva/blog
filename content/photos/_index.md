@@ -11,6 +11,9 @@ cards:
   - name: Neon
     url: /photos/neon/
     desc: Neon signs and night light.
+  - name: Salt, Sun, and Sand
+    url: /photos/salt-sun-and-sand/
+    desc: People, food, and life in the desert.
 robots: noindex
 ---
 

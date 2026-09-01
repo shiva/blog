@@ -1,0 +1,66 @@
+{{- /*
+  Flickr album / photo embed.
+
+    {{< flickr url="https://www.flickr.com/photos/shvelmur/albums/72157627148158599" >}}
+
+  Params (all optional except url, which may also be positional):
+    url      Flickr album or photo page URL
+    src      Thumbnail override; skips the oEmbed lookup entirely
+    width    Thumbnail width  (needed with src)
+    height   Thumbnail height (needed with src)
+    title    Link title / img alt override
+    caption  Rendered under the embed
+    embed    "false" renders a plain linked thumbnail with no Flickr JS
+    header   "true" keeps Flickr's title/author bar above the player
+    footer   "true" keeps Flickr's attribution bar below the player
+
+  Without `src`, the poster frame and dimensions come from Flickr's oEmbed
+  endpoint at build time. If that call fails the shortcode degrades to a plain
+  text link rather than breaking the build.
+*/ -}}
+
+{{- $url := or (.Get "url") (.Get 0) -}}
+{{- if not $url -}}
+  {{- errorf "flickr shortcode: missing url (%s)" .Position -}}
+{{- end -}}
+
+{{- $src := .Get "src" -}}
+{{- $width := .Get "width" -}}
+{{- $height := .Get "height" -}}
+{{- $title := .Get "title" -}}
+{{- $caption := .Get "caption" -}}
+{{- $embed := ne (.Get "embed") "false" -}}
+{{- $header := eq (.Get "header") "true" -}}
+{{- $footer := eq (.Get "footer") "true" -}}
+
+{{- if not $src -}}
+  {{- $api := printf "https://www.flickr.com/services/oembed?format=json&url=%s" (urlquery $url) -}}
+  {{- $r := try (resources.GetRemote $api) -}}
+  {{- with $r.Err -}}
+    {{- warnf "flickr shortcode: oEmbed lookup failed for %s: %s" $url . -}}
+  {{- else with $r.Value -}}
+    {{- $o := .Content | transform.Unmarshal -}}
+    {{- $src = $o.thumbnail_url -}}
+    {{- $width = $width | default (string $o.thumbnail_width) -}}
+    {{- $height = $height | default (string $o.thumbnail_height) -}}
+    {{- $title = $title | default $o.title -}}
+  {{- else -}}
+    {{- warnf "flickr shortcode: no response from oEmbed for %s" $url -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $title = $title | default "View on Flickr" -}}
+
+{{- if $src -}}
+<figure class="flickr">
+  <a{{ if $embed }} data-flickr-embed="true" data-header="{{ $header }}" data-footer="{{ $footer }}"{{ end }} href="{{ $url }}" title="{{ $title }}">
+    <img src="{{ $src }}"{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }} alt="{{ $title }}" loading="lazy">
+  </a>
+  {{- with $caption }}<figcaption>{{ . | safeHTML }}</figcaption>{{ end }}
+</figure>
+{{- if $embed }}{{- if not (.Page.Store.Get "flickrEmbedr") }}{{ .Page.Store.Set "flickrEmbedr" true }}
+<script async src="https://embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+{{- end }}{{- end }}
+{{- else -}}
+<p class="flickr-fallback"><a href="{{ $url }}">{{ $title }} →</a></p>
+{{- end -}}

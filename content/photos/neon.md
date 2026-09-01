@@ -6,3 +6,4 @@ cta:
   url: https://www.flickr.com/photos/shvelmur/albums/72157623470742150
 robots: noindex
 ---
+{{< flickr url="https://www.flickr.com/photos/shvelmur/albums/72157623470742150" >}}
