@@ -2,7 +2,7 @@
 
 <sup>Vancouver, British Columbia | +1 (778) 881-2468 | [shvelmur@gmail.com](mailto:shvelmur@gmail.com) | [LinkedIn](https://www.linkedin.com/in/vshivanand/) | [shiv.me](https://shiv.me)</sup>
 
-Principal Product Manager at Microsoft leading schema and metadata strategy for Fabric Real-Time Intelligence and the broader messaging portfolio. I secured executive sponsorship for Eventstream modernization and am driving an AI-first schema-aware streaming initiative. Previously at AWS, I grew the Amazon SNS Application-to-Person business 7x, took product ownership of the full SNS portfolio, and added SQS in 2024, helping a $300M ARR business grow 20% that year. I spent sixteen years as an engineer and architect before product, building operating systems, databases, and compilers for carrier-class networking.
+Principal Product Manager focused on schema and metadata strategy for Fabric Real-Time Intelligence and the broader messaging portfolio. Previously at AWS, I grew the Amazon SNS Application-to-Person business 7x, took product ownership of the full SNS portfolio, and added SQS in 2024, helping a $300M ARR business grow 20% that year. Before product, I spent sixteen years as an engineer and architect building operating systems, databases, and carrier-class networking solutions.
 
 ## EXPERIENCE
 
@@ -10,10 +10,10 @@ Principal Product Manager at Microsoft leading schema and metadata strategy for 
 
 **Principal Product Manager, Fabric Real-Time Intelligence**
 
-- Secured executive sponsorship for Eventstream modernization and am driving an AI-first schema initiative from ideation toward launch at FabCon Barcelona.
+- Secured executive buy-in for Eventstream modernization and currently executing using AI across the product lifecycle, from ideation and prototyping to validation and certification, with a planned launch at FabCon this September.
 - Defined and shipped Schema Registry for Fabric Real-Time Intelligence across Avro SchemaSets, Eventstream, EventHub, CDC, and KQL; reached 5K monthly active users in public preview and grew 300% in six months.
-- Contributed to the CNCF xRegistry specification while aligning EventSchemaSet around the standard promoting portability and interoperability as part of the GTM strategy.
-- Drove schema strategy across the Azure Data portfolio, aligning adjacent product groups on interoperability, portability, and customer migration while partnering with design teams to shape the end-to-end experience.
+- Contributed to the CNCF xRegistry specification and aligned EventSchemaSet to the emerging standard to improve portability, interoperability, and customer migration.
+- Partnered with adjacent product groups to drive alignement on schema adoption, and interop with Eventstream, and delivered 8 connectors to eventstream, with more along the way.
 
 **AMAZON WEB SERVICES**, Vancouver [Jan 2020 - Jan 2025]{.dates}
 
