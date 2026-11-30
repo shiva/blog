@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.11" />
@@ -27,74 +27,400 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Resume of Shivanand Velmurugan, product leader in developer platforms, data streaming, and messaging.">
   <style>
-  /* Single-column executive resume. Two pages by design: at VP scope, cramming
-     to one page costs the org-size and ownership signals a screen reads for.
-     Multi-column layouts are avoided on purpose, since ATS parsers routinely
+  /* The résumé page has two looks, kept in separate media blocks so neither
+     leaks into the other:
+
+     screen  matches the rest of shiv.me: warm paper background, Hanken Grotesk
+             with JetBrains Mono "// labels", accent-blue timeline for roles,
+             metrics picked out, light/dark from the OS setting.
+     print   a conservative one-page résumé (Lato, navy, ruled headings). This is
+             what headless Chrome prints to the PDF, so it is tuned to fit the
+             page and to parse cleanly in applicant tracking systems.
+
+     Structure comes from pandoc + res/resume.lua: section.level2 per heading,
+     .contact, div.job per role (company line, .role title, bullets), and
+     span.num around metrics. Single column throughout: ATS parsers routinely
      interleave a sidebar into the main text flow. */
+
+  * { box-sizing: border-box; }
+
+  /* =========================================================================
+     SCREEN
+     ========================================================================= */
+
+  @media screen {
+
+  :root {
+      /* palette from shiv.me (static/css/style.css), light */
+      --bg:      #f6f2ea;
+      --fg:      #5c5347;
+      --emph:    #211d18;
+      --mut:     #6b6356;
+      --accent:  #1f5f8b;
+      --rule:    #e5ddcf;
+      --surface: #efe7d8;
+      --hl:      #e3eef5;
+      --on-accent: #fff;
+
+      --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+      --wrap: 800px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+      :root {
+          --bg:      #11131f;
+          --fg:      #a6aac6;
+          --emph:    #edeef7;
+          --mut:     #9095b6;
+          --accent:  #5b9dd9;
+          --rule:    #23263b;
+          --surface: #181b2b;
+          --hl:      #1c2740;
+          --on-accent: #0b1220;
+      }
+  }
+
+  html { background: var(--bg); scroll-behavior: smooth; }
+
+  body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--fg);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      /* keep "fi"/"fl" as separate glyphs, same as print (see ATS note there) */
+      font-variant-ligatures: none;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  /* ---- nav ---------------------------------------------------------------- */
+
+  #topnav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 26px 28px;
+      font-family: var(--mono);
+      font-size: 12px;
+  }
+  #topnav .mk { color: var(--emph); font-weight: 600; letter-spacing: .02em; }
+  #topnav .mk:hover { color: var(--accent); }
+  #topnav .dl { display: flex; gap: 8px; }
+
+  .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 15px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      transition: filter .18s, background .18s, border-color .18s, transform .18s;
+  }
+  .btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--accent); border-color: var(--rule); }
+  .btn-ghost:hover { border-color: var(--accent); background: var(--hl); filter: none; }
+
+  /* ---- page --------------------------------------------------------------- */
+
+  #page {
+      display: block;
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 36px 28px 8px;
+      animation: rise .5s ease both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .tag {
+      margin: 0 0 18px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+  }
+
+  section { margin: 0; padding: 0; }
+
+  /* ---- hero: name, contact, summary --------------------------------------- */
+
+  h1 {
+      margin: 0 0 18px;
+      font-size: clamp(38px, 7.5vw, 66px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.03em;
+      color: var(--emph);
+  }
+  h1::after { content: "."; color: var(--accent); }
+
+  .contact p {
+      margin: 0 0 30px;
+      line-height: 1.9;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--mut);
+  }
+  .contact a {
+      color: var(--emph);
+      border-bottom: 1px solid var(--rule);
+      transition: color .15s, border-color .15s;
+  }
+  .contact a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* summary paragraph */
+  .contact + p {
+      max-width: 36em;
+      margin: 0 0 8px;
+      font-size: clamp(17px, 2.2vw, 20px);
+      line-height: 1.6;
+  }
+
+  /* ---- sections ----------------------------------------------------------- */
+
+  section.level2 {
+      margin-top: 44px;
+      padding-top: 40px;
+      border-top: 1px solid var(--rule);
+  }
+
+  h2 {
+      margin: 0 0 26px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+  }
+  h2::before { content: "// "; }
+
+  /* ---- roles: a timeline, like the "track record" on the home page -------- */
+
+  .job {
+      position: relative;
+      padding: 0 0 34px 28px;
+      border-left: 2px solid var(--rule);
+  }
+  .job:last-child { padding-bottom: 4px; }
+  .job::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 5px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+      transition: transform .2s, background .2s;
+  }
+  .job:first-of-type::before,
+  .job:hover::before { background: var(--accent); }
+  .job:hover::before { transform: scale(1.15); }
+
+  /* company line: EMPLOYER, City ............ dates */
+  p:has(> .dates) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 0;
+      margin: 0 0 6px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--mut);
+  }
+  p:has(> .dates) > strong {
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: .04em;
+  }
+  .dates {
+      margin-left: auto;
+      padding: 2px 10px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 11.5px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+  }
+
+  /* job title */
+  .role p {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -.01em;
+      color: var(--emph);
+  }
+  .role p strong { font-weight: 700; }
+
+  /* ---- bullets and body copy ---------------------------------------------- */
+
+  p { margin: 0 0 12px; }
+  strong { color: var(--emph); font-weight: 700; }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li {
+      position: relative;
+      max-width: 44em;
+      margin: 0 0 9px;
+      padding-left: 22px;
+  }
+  li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: .78em;
+      width: 9px;
+      height: 2px;
+      border-radius: 1px;
+      background: var(--accent);
+      opacity: .7;
+  }
+
+  /* metrics, marked by res/resume.lua */
+  .num {
+      color: var(--emph);
+      font-weight: 700;
+      background: linear-gradient(transparent 62%, var(--hl) 62%);
+      padding: 0 1px;
+  }
+
+  /* links in body text, like .lk on the rest of the site */
+  li a, .contact + p a, section.level2 > p a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+      transition: background .15s;
+  }
+  li a:hover, section.level2 > p a:hover { background: var(--hl); }
+
+  code { font-family: var(--mono); font-size: .9em; }
+
+  /* ---- footer ------------------------------------------------------------- */
+
+  #footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: calc(var(--wrap) - 56px);
+      margin: 56px auto 0;
+      padding: 30px 0 48px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--mut);
+  }
+  #footer a { color: var(--mut); border-bottom: 1px dashed currentColor; }
+  #footer a:hover { color: var(--accent); }
+
+  /* ---- small screens ------------------------------------------------------ */
+
+  @media (max-width: 640px) {
+      body { font-size: 16px; }
+      #topnav { padding: 18px 20px; }
+      #page { padding: 22px 20px 4px; }
+      #footer { margin: 40px 20px 0; flex-direction: column; }
+      section.level2 { margin-top: 32px; padding-top: 30px; }
+      .job { padding-left: 22px; }
+      /* the date pill drops under the employer instead of squeezing it */
+      p:has(> .dates) { display: block; }
+      .dates { display: table; margin: 6px 0 0; }
+      .role p { font-size: 17.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+      *, *::before { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+  }
+
+  } /* end screen */
+
+  /* =========================================================================
+     PRINT (and the PDF)
+     ========================================================================= */
+
+  @page { size: letter; margin: .28in .48in; }
+
+  @media print {
 
   :root {
       --ink:    #1f2933;
       --navy:   #1b3a6b;
       --muted:  #55606b;
-      --rule:   #c7d0dc;
-      --page:   #ffffff;
 
-      /* Density knobs. Tuned so the resume prints on two pages; see README
-         ("Fitting the page") before changing them. */
+      /* Density knobs. Tuned so the résumé prints on one page; see README
+         ("Fitting one page") before changing them. */
       --fs:       10pt;
       --lh:       1.23;
-      --pad-y:    .28in;
-      --pad-x:    .48in;
       --sec-gap:  .55rem;   /* above a section heading  */
-      --job-gap:  .36rem;    /* above a company block    */
+      --job-gap:  .36rem;   /* above a company block    */
       --li-gap:   .1rem;    /* between bullets          */
   }
 
-  * { box-sizing: border-box; }
-
   body {
-      margin: 0 auto;
-      max-width: 8.5in;
-      padding: var(--pad-y) var(--pad-x);
-      font-family: "Lato", "Open Sans", "Helvetica Neue", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
       font-size: var(--fs);
       line-height: var(--lh);
       color: var(--ink);
-      background: var(--page);
+      background: none;
+      /* Ligature glyphs (fi, fl) sometimes extract from a PDF as a single
+         unknown character, which costs keyword matches in ATS parsing. */
+      font-variant-ligatures: none;
   }
 
-  /* ---- name and contact ------------------------------------------------- */
+  #topnav, #footer, .tag { display: none; }
+  #page, section, .job { display: block; margin: 0; padding: 0; }
 
   h1 {
       margin: 0 0 .3rem;
       font-size: 21pt;
-      font-weight: 800;
+      font-weight: 900;
+      line-height: 1.1;
       letter-spacing: .01em;
+      text-transform: uppercase;
       color: var(--navy);
   }
 
-  h1 + p sup, sup { font-size: 8.5pt; color: var(--muted); }
-  h1 + p { margin: 0 0 .7rem; }
-
-  /* ---- section headings ------------------------------------------------- */
+  .contact p { margin: 0 0 .7rem; font-size: 8.5pt; color: var(--muted); }
 
   h2 {
       margin: var(--sec-gap) 0 .45rem;
       padding-bottom: .22rem;
       border-bottom: 1.5px solid var(--navy);
       font-size: 10pt;
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: .08em;
       text-transform: uppercase;
       color: var(--navy);
   }
-
-  /* ---- roles ------------------------------------------------------------ */
 
   /* Company line: bold employer, then location, dates flush right. */
   p:has(> .dates) {
@@ -112,13 +438,7 @@
       font-variant-numeric: tabular-nums;
   }
 
-  /* Job title */
-  p > strong:only-child { font-size: 10.5pt; }
-
-  /* Scope line under the title */
-  em { color: var(--muted); }
-
-  /* ---- body copy -------------------------------------------------------- */
+  .role p { margin: 0 0 .1rem; font-size: 10.5pt; }
 
   p { margin: 0 0 .5rem; }
 
@@ -127,132 +447,140 @@
   li::marker { color: var(--navy); }
 
   a { color: var(--navy); text-decoration: none; }
-  a:hover { text-decoration: underline; }
 
-  code {
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: .92em;
-  }
+  h2 { break-after: avoid; page-break-after: avoid; }
+  p:has(> .dates), .role { break-after: avoid; page-break-after: avoid; }
+  li { break-inside: avoid; page-break-inside: avoid; }
+  ul { break-before: avoid; page-break-before: avoid; }
 
-  /* ---- chrome (screen only) --------------------------------------------- */
-
-  #header { font-size: 9pt; margin-bottom: .8rem; }
-  #header a { margin-right: 1rem; }
-
-  #footer {
-      margin-top: 1.4rem;
-      padding-top: .6rem;
-      border-top: 1px solid var(--rule);
-      font-size: 8.5pt;
-      color: #7a8894;
-      text-align: center;
-  }
-
-  /* ---- print ------------------------------------------------------------ */
-
-  @page { size: letter; margin: .28in .48in; }
-
-  @media print {
-      body { max-width: none; padding: 0; }
-      #header, #footer { display: none; }
-
-      h2 { break-after: avoid; page-break-after: avoid; }
-      p:has(> .dates) { break-after: avoid; page-break-after: avoid; }
-      li { break-inside: avoid; page-break-inside: avoid; }
-      ul { break-before: avoid; page-break-before: avoid; }
-  }
+  } /* end print */
   </style>
 </head>
 <body>
-<div id="header">
-    <a href="/cv/resume-shiva.pdf" download>Download PDF</a>
-    <a href="/cv/resume-shiva.docx" download>Download DOCX</a>
-</div>
-<h1 id="shivanand-velmurugan">SHIVANAND VELMURUGAN</h1>
-<p><sup>Vancouver, British Columbia | +1 (778) 881-2468 | <a
+<nav id="topnav" aria-label="Site">
+    <a class="mk" href="/">shiv.me</a>
+    <span class="dl">
+        <a class="btn" href="/cv/resume-shiva.pdf" download>&darr; PDF</a>
+        <a class="btn btn-ghost" href="/cv/resume-shiva.docx" download>&darr; Word</a>
+    </span>
+</nav>
+<main id="page">
+<p class="tag" aria-hidden="true">// resume</p>
+<section id="shivanand-velmurugan" class="level1">
+<h1>Shivanand Velmurugan</h1>
+<div class="contact">
+<p>Vancouver, British Columbia | +1 (778) 881-2468 | <a
 href="mailto:shvelmur@gmail.com">shvelmur@gmail.com</a> | <a
-href="https://www.linkedin.com/in/vshivanand/">LinkedIn</a> | <a
-href="https://shiv.me">shiv.me</a></sup></p>
-<p>Product leader with 14 years in product management and 20+ years in
-developer platforms and infrastructure. At Microsoft I lead schema and
-metadata strategy for Fabric Real-Time Intelligence and run multi-agent
-workflows across the product lifecycle. At AWS I owned strategy,
-roadmap, and revenue for Amazon SNS and SQS, used by 1M+ customers, and
-grew the SNS Application-to-Person business 7x. Earlier, at Ericsson, I
-rose from senior developer to architect and product owner on a
-carrier-class router OS, across license management, lawful intercept,
+href="https://www.linkedin.com/in/vshivanand/">linkedin.com/in/vshivanand</a>
+| <a href="https://shiv.me">shiv.me</a></p>
+</div>
+<p>Product leader with 14 years in product management and <span
+class="num">20+</span> years in developer platforms and infrastructure.
+At Microsoft I lead schema and metadata strategy for Fabric Real-Time
+Intelligence and run multi-agent workflows across the product lifecycle.
+At AWS I owned strategy, roadmap, and revenue for Amazon SNS and SQS,
+used by <span class="num">1M+</span> customers, and grew the SNS
+Application-to-Person business <span class="num">7x</span>. Earlier, at
+Ericsson, I rose from senior developer to architect and product owner on
+a carrier-class router OS, across license management, lawful intercept,
 container-based builds, and a domain-specific language.</p>
-<h2 id="experience">EXPERIENCE</h2>
+<section id="experience" class="level2">
+<h2>EXPERIENCE</h2>
+<div class="job">
 <p><strong>MICROSOFT</strong>, Vancouver <span class="dates">Jan 2025 -
 Current</span></p>
+<div class="role">
 <p><strong>Principal Product Manager, Fabric Real-Time
 Intelligence</strong></p>
+</div>
 <ul>
 <li>Secured executive buy-in for Eventstream modernization and built it
 with AI agents from ideation through certification; in public preview
-and nearing GA, it is already 30% of new eventstreams and growing 200%
-month over month.</li>
+and nearing GA, it is already <span class="num">30%</span> of new
+eventstreams and growing <span class="num">200%</span> month over
+month.</li>
 <li>Championed multi-agent workflows and led the pilot project to build
 the first software factory in the messaging and streaming team, spanning
 ideation to delivery; member of the internal AI experiments group and
 maintainer of its AI workflow repository for product managers.</li>
 <li>Defined and shipped Schema Registry for Fabric Real-Time
 Intelligence across Avro SchemaSets, Eventstream, EventHub, CDC, and
-KQL; reached 5K monthly active users in public preview and grew 300% in
-six months.</li>
+KQL; reached <span class="num">5K</span> monthly active users in public
+preview and grew <span class="num">300%</span> in six months.</li>
 <li>Maintainer of CNCF CloudEvents and xRegistry contributor; aligned
 EventSchemaSet to the emerging open standard.</li>
 <li>Led through influence across adjacent product groups to align on
 schema adoption and deliver 8 Eventstream connectors.</li>
 </ul>
+</div>
+<div class="job">
 <p><strong>AMAZON WEB SERVICES</strong>, Vancouver <span
 class="dates">Jan 2020 - Jan 2025</span></p>
+<div class="role">
 <p><strong>Senior Technical Product Manager, Amazon SNS and
 SQS</strong></p>
+</div>
 <ul>
 <li>Owned strategy, roadmap, and revenue for Amazon SNS and SQS,
-messaging APIs used by 1M+ customers; repositioned SNS
-Application-to-Person as a standalone product and grew it 7x, helping a
-$300M business grow 20% in 2024.</li>
+messaging APIs used by <span class="num">1M+</span> customers;
+repositioned SNS Application-to-Person as a standalone product and grew
+it <span class="num">7x</span>, helping a <span class="num">$300M</span>
+business grow <span class="num">20%</span> in 2024.</li>
 <li>Presented strategy and financial models to executive leadership
 across four planning cycles, winning funding for a portfolio supported
-by 100+ engineers and shipping 20+ launches against that roadmap.</li>
+by <span class="num">100+</span> engineers and shipping <span
+class="num">20+</span> launches against that roadmap.</li>
 <li>Scaled the service to 20 AWS regions and 178 countries, growing
-weekly active customers from 55K to 270K, while keeping it compliant
-through regulatory change in 14 countries.</li>
+weekly active customers from <span class="num">55K</span> to <span
+class="num">270K</span>, while keeping it compliant through regulatory
+change in 14 countries.</li>
 <li>Built a sales pipeline and customer success program with GTM teams,
-increasing funnel conversion from 17% to 57%.</li>
+increasing funnel conversion from <span class="num">17%</span> to <span
+class="num">57%</span>.</li>
 </ul>
+</div>
+<div class="job">
 <p><strong>GE DIGITAL</strong>, Burnaby <span class="dates">2017 -
 2019</span></p>
+<div class="role">
 <p><strong>Staff Technical Product Manager, Predix AppEngine and Predix
 Studio</strong></p>
+</div>
 <ul>
 <li>Launched Predix AppEngine and Predix Studio, AI workflow and data
 ingestion products from a startup GE acquired, into the healthcare and
 aviation verticals with GDPR and HIPAA compliance.</li>
 <li>Instituted the product development process for 120 engineers,
 designers, and DevOps staff; led a security and quality push that cut
-open security issues from 1,000+ to zero and bugs from 3,000+ to under
-200 in a year.</li>
+open security issues from <span class="num">1,000+</span> to zero and
+bugs from <span class="num">3,000+</span> to under 200 in a year.</li>
 </ul>
+</div>
+<div class="job">
 <p><strong>ERICSSON, REDBACK NETWORKS, NOVELL, HCL, INTEC</strong>,
 Burnaby and India <span class="dates">2001 - 2017</span></p>
+<div class="role">
 <p><strong>Product Owner</strong> (2012-2017) | <strong>Engineer and
 Architect</strong> (2001-2012)</p>
+</div>
 <ul>
 <li>As product owner, won executive buy-in for and led MDI, a three-year
 program that invented a router configuration language and mapped
-internal C configuration to NETCONF; feature velocity rose 5x and the
-code base shrank 80%.</li>
-<li>As architect (2010-2012), split a 16M-line monorepo into 100+
-components and moved 2,000+ developers to Git and LXC container-based
+internal C configuration to NETCONF; feature velocity rose <span
+class="num">5x</span> and the code base shrank <span
+class="num">80%</span>.</li>
+<li>As architect (2010-2012), split a <span class="num">16M</span>-line
+monorepo into <span class="num">100+</span> components and moved <span
+class="num">2,000+</span> developers to Git and LXC container-based
 build and test infrastructure, cutting builds from 23 hours to minutes
 per component.</li>
 <li>Hired and mentored 4 teams of 32 engineers across North America,
 Europe, and Asia.</li>
 </ul>
-<h2 id="open-source-and-speaking">OPEN SOURCE AND SPEAKING</h2>
+</div>
+</section>
+<section id="open-source-and-speaking" class="level2">
+<h2>OPEN SOURCE AND SPEAKING</h2>
 <ul>
 <li>Speaker, <a href="https://shiv.me/talks/scale-ai-with-specs/">“Spec
 First: How to Collaborate with AI at Scale”</a>, AI Agentic Society
@@ -261,19 +589,26 @@ First: How to Collaborate with AI at Scale”</a>, AI Agentic Society
 href="https://espc.tech/conference/fabcon-europe-2026/programme/turning-database-changes-into-real-time-intelligence-with-fabric-eventstreams/">“Turning
 Database Changes into Real-time Intelligence with Fabric
 Eventstreams”</a>, FabCon Europe 2026.</li>
-<li>Maintainer, CNCF CloudEvents; contributor, CNCF xRegistry; creator
-of <a href="https://github.com/friedsilicon/sodl">SODL</a>, an
+<li>Maintainer, <a
+href="https://github.com/cloudevents/sdk-javascript">CNCF
+CloudEvents</a>; contributor, <a
+href="https://www.cncf.io/projects/xregistry/">CNCF xRegistry</a>;
+creator of <a href="https://github.com/friedsilicon/sodl">SODL</a>, an
 open-source schema language.</li>
 </ul>
-<h2 id="education">EDUCATION</h2>
+</section>
+<section id="education" class="level2">
+<h2>EDUCATION</h2>
 <p><strong>Bachelor of Technology</strong>, Electrical and Electronics
 Engineering, Pondicherry Engineering College | <strong>Disruptive
 Strategy</strong>, Clayton Christensen, Harvard Business School
 Online</p>
-<div id="footer">
-    Written in <a href="https://daringfireball.net/projects/markdown/">Markdown</a>,
-    built with <a href="https://pandoc.org/">Pandoc</a>.
-    Source at <a href="https://github.com/shiva/blog">github.com/shiva/blog</a> under <code>cv/</code>.
-</div>
+</section>
+</section>
+</main>
+<footer id="footer">
+    <span>Written in Markdown, built with <a href="https://pandoc.org/">Pandoc</a>.</span>
+    <span><a href="https://github.com/shiva/blog/tree/main/cv">source</a> &middot; <a href="/">shiv.me</a></span>
+</footer>
 </body>
 </html>

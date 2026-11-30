@@ -4,11 +4,12 @@
 NAME    = resume-shiva
 OUT     = ../static/cv
 BASE   ?= /cv
-FONTS   = https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap
+# Lato for print/PDF; Hanken Grotesk + JetBrains Mono match the rest of shiv.me on screen.
+FONTS   = https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap
 CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 TITLE   = Shivanand Velmurugan - Resume
 
-GENERATED = res/header.html res/footer.html res/style.html
+GENERATED = res/header.html res/footer.html res/style.html res/reference.docx
 
 all: html pdf docx
 
@@ -25,8 +26,10 @@ res/%.html: res/%.html.in
 res/style.html: res/resume.css
 	{ echo '<style>'; cat $<; echo '</style>'; } > $@
 
-$(OUT)/index.html: $(NAME).md res/noindex.html $(GENERATED) | $(OUT)
-	pandoc -s -t html5 -o $@ $< \
+$(OUT)/index.html: $(NAME).md res/resume.lua res/noindex.html $(GENERATED) | $(OUT)
+	pandoc -s -t html5 --section-divs -o $@ $< \
+	    --lua-filter res/resume.lua \
+	    -M lang=en \
 	    -c "$(FONTS)" \
 	    -H res/noindex.html -H res/style.html \
 	    -B res/header.html -A res/footer.html \
@@ -38,10 +41,16 @@ $(OUT)/$(NAME).pdf: $(OUT)/index.html
 	"$(CHROME)" --headless --disable-gpu --no-pdf-header-footer \
 	    --print-to-pdf=$@ "file://$(abspath $<)"
 
-# Single-column now, so the docx writer needs no help: no filter, no OOXML
-# postprocessing. (Both lived here until the layout changed; see git history.)
-$(OUT)/$(NAME).docx: $(NAME).md | $(OUT)
-	pandoc -t docx -o $@ $<
+# Word has no CSS: the look comes from a reference doc whose styles mirror
+# res/resume.css, and res/resume.lua tags paragraphs with those styles.
+res/reference.docx: res/make-reference.py
+	python3 $< $@
+
+$(OUT)/$(NAME).docx: $(NAME).md res/resume.lua res/reference.docx res/docx-post.py | $(OUT)
+	pandoc -t docx -o $@ $< \
+	    --lua-filter res/resume.lua \
+	    --reference-doc res/reference.docx
+	python3 res/docx-post.py $@ "$(TITLE)" "Shivanand Velmurugan"
 
 $(OUT):
 	mkdir -p $@

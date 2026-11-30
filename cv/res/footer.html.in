@@ -1,5 +1,5 @@
-<div id="footer">
-    Written in <a href="https://daringfireball.net/projects/markdown/">Markdown</a>,
-    built with <a href="https://pandoc.org/">Pandoc</a>.
-    Source at <a href="https://github.com/shiva/blog">github.com/shiva/blog</a> under <code>cv/</code>.
-</div>
+</main>
+<footer id="footer">
+    <span>Written in Markdown, built with <a href="https://pandoc.org/">Pandoc</a>.</span>
+    <span><a href="https://github.com/shiva/blog/tree/main/cv">source</a> &middot; <a href="/">shiv.me</a></span>
+</footer>

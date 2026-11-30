@@ -1,4 +1,9 @@
-<div id="header">
-    <a href="@@BASE@@/@@NAME@@.pdf" download>Download PDF</a>
-    <a href="@@BASE@@/@@NAME@@.docx" download>Download DOCX</a>
-</div>
+<nav id="topnav" aria-label="Site">
+    <a class="mk" href="/">shiv.me</a>
+    <span class="dl">
+        <a class="btn" href="@@BASE@@/@@NAME@@.pdf" download>&darr; PDF</a>
+        <a class="btn btn-ghost" href="@@BASE@@/@@NAME@@.docx" download>&darr; Word</a>
+    </span>
+</nav>
+<main id="page">
+<p class="tag" aria-hidden="true">// resume</p>

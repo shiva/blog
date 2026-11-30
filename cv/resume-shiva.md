@@ -1,6 +1,8 @@
-# SHIVANAND VELMURUGAN
+# Shivanand Velmurugan
 
-<sup>Vancouver, British Columbia | +1 (778) 881-2468 | [shvelmur@gmail.com](mailto:shvelmur@gmail.com) | [LinkedIn](https://www.linkedin.com/in/vshivanand/) | [shiv.me](https://shiv.me)</sup>
+::: contact
+Vancouver, British Columbia | +1 (778) 881-2468 | [shvelmur@gmail.com](mailto:shvelmur@gmail.com) | [linkedin.com/in/vshivanand](https://www.linkedin.com/in/vshivanand/) | [shiv.me](https://shiv.me)
+:::
 
 Product leader with 14 years in product management and 20+ years in developer platforms and infrastructure. At Microsoft I lead schema and metadata strategy for Fabric Real-Time Intelligence and run multi-agent workflows across the product lifecycle. At AWS I owned strategy, roadmap, and revenue for Amazon SNS and SQS, used by 1M+ customers, and grew the SNS Application-to-Person business 7x. Earlier, at Ericsson, I rose from senior developer to architect and product owner on a carrier-class router OS, across license management, lawful intercept, container-based builds, and a domain-specific language.
 
@@ -44,7 +46,7 @@ Product leader with 14 years in product management and 20+ years in developer pl
 
 - Speaker, ["Spec First: How to Collaborate with AI at Scale"](https://shiv.me/talks/scale-ai-with-specs/), AI Agentic Society 2026.
 - Speaker, ["Turning Database Changes into Real-time Intelligence with Fabric Eventstreams"](https://espc.tech/conference/fabcon-europe-2026/programme/turning-database-changes-into-real-time-intelligence-with-fabric-eventstreams/), FabCon Europe 2026.
-- Maintainer, CNCF CloudEvents; contributor, CNCF xRegistry; creator of [SODL](https://github.com/friedsilicon/sodl), an open-source schema language.
+- Maintainer, [CNCF CloudEvents](https://github.com/cloudevents/sdk-javascript); contributor, [CNCF xRegistry](https://www.cncf.io/projects/xregistry/); creator of [SODL](https://github.com/friedsilicon/sodl), an open-source schema language.
 
 ## EDUCATION
 
